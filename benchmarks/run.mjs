@@ -194,6 +194,15 @@ try {
       'load("@rattle//bazel:rules.bzl", "rattle_library")\nrattle_library(name="experiment")\n',
     );
   }
+  if (process.argv.includes('--pilot')) {
+    const { replayPilot } = await import('./pilot/replay.mjs');
+    replayPilot({out, pkg, shared, unannotated, execute, score, prove});
+  } else runMutations();
+} finally {
+  if (pkg) rmSync(pkg, { recursive: true, force: true });
+}
+
+function runMutations() {
   for (const [name, tsChange, sharedChange] of variants) {
     const dir = join(out, name);
     mkdirSync(dir, { recursive: true });
@@ -228,6 +237,4 @@ try {
   console.log('Demo', mutants.filter((r) => r.demo).length);
   console.log('Full suite', mutants.filter((r) => r.failures.length).length);
   if (pkg) console.log('Proof check', mutants.filter((r) => r.proof.verdict === 'rejected').length);
-} finally {
-  if (pkg) rmSync(pkg, { recursive: true, force: true });
 }

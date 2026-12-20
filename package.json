@@ -7,8 +7,10 @@
   },
   "scripts": {
     "demo": "node examples/replay.ts",
-    "test": "node --test examples/budget.test.ts && node benchmarks/run.mjs --ts-only",
+    "test": "node --test examples/budget.test.ts && node benchmarks/run.mjs --ts-only && node benchmarks/run.mjs --pilot --ts-only",
     "benchmark": "node benchmarks/run.mjs",
-    "benchmark:ts": "node benchmarks/run.mjs --ts-only"
+    "benchmark:ts": "node benchmarks/run.mjs --ts-only",
+    "pilot": "node benchmarks/run.mjs --pilot",
+    "pilot:ts": "node benchmarks/run.mjs --pilot --ts-only"
   }
 }

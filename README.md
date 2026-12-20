@@ -12,6 +12,10 @@ I'm building a benchmark to see whether an AI coding agent can implement a spend
 
 The timeout demo caught **2 of 6** deliberate bugs. Seven scenarios caught **6 of 6** in TypeScript, Rust and Rattle. Rattle also rejected all six against fixed contracts without running the scenarios. [See the comparison](benchmarks/README.md) or run `npm run benchmark:ts` with Node 24.
 
+## Can an agent implement the ledger?
+
+In a [first pilot](benchmarks/pilot/README.md), three independent sessions wrote the ledger methods in TypeScript, Rust and Rattle. All three passed 24 events on the first attempt. Rattle also checked the supplied contracts. Replay the saved TypeScript response with `npm run pilot:ts`.
+
 ## Replay the six-cent overspend
 
 Start with a $5.00 cap, $4.70 spent and $0.20 held for unrelated work. Each dispatched attempt eventually costs $0.08. Only the timeout policy changes.
@@ -50,7 +54,7 @@ The [ledger experiment](docs/ledger.md) follows two individual requests through 
 
 1. **Decision rule** · Complete for one request. [Read the evidence](docs/v0.1.md).
 2. **Billing events** · Two slots checked. Explore durable updates, receipt reconciliation and more request IDs.
-3. **Coding-agent benchmark** · Freeze the rules, give TypeScript, Rust and Rattle implementations the same hidden scenarios and report failures, repair time and cost. Score proofs separately from tests.
+3. **Coding-agent benchmark** · Repeat with a pinned model, new private cases and a fixed repair budget. Test whether agents detect policy changes before dispatch.
 
 ## Bring a counterexample
 
