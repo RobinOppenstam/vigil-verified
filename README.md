@@ -8,6 +8,10 @@ I'm building a benchmark to see whether an AI coding agent can implement a spend
 
 **v0.1** · Rattle checked the [single-request decision](implementations/rattle/src/lib.rt) and rejected a one-character change that would deny an exact fit. The timeout example is a TypeScript simulation. [Results and counterexample](docs/v0.1.md) · [Reproduce the checks](docs/rattle-setup.md)
 
+## Which bugs did the demo miss?
+
+The timeout demo caught **2 of 6** deliberate bugs. Seven scenarios caught **6 of 6** in TypeScript, Rust and Rattle. Rattle also rejected all six against fixed contracts without running the scenarios. [See the comparison](benchmarks/README.md) or run `npm run benchmark:ts` with Node 24.
+
 ## Replay the six-cent overspend
 
 Start with a $5.00 cap, $4.70 spent and $0.20 held for unrelated work. Each dispatched attempt eventually costs $0.08. Only the timeout policy changes.
@@ -40,7 +44,7 @@ With Node.js 24 and rustc, run `node infrastructure/check-decisions.mjs` to comp
 
 ## Two-request ledger
 
-On main, the [next experiment](docs/ledger.md) follows two individual requests through timeout, retry and settlement. Run `infrastructure/rattle ledger` with the compiler installed to check both traces. The [v0.1.0 release](https://github.com/RobinOppenstam/vigil-verified/releases/tag/v0.1.0) covers the single-request rule.
+The [ledger experiment](docs/ledger.md) follows two individual requests through timeout, retry and settlement. Run `infrastructure/rattle ledger` with the compiler installed to check both traces. The [v0.1.0 release](https://github.com/RobinOppenstam/vigil-verified/releases/tag/v0.1.0) covers the single-request rule.
 
 ## Roadmap
 

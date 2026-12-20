@@ -98,6 +98,11 @@ case ${1:-} in
     echo "$digest  $tmp" | sha256sum -c -
     ln -T "$tmp" "$tool" || die 'Refusing to replace an existing compiler'
     ;;
+  runtime)
+    check_pin
+    [[ -x "$tool" ]] || die "No compiler. Bootstrap or import one first."
+    (cd "$rt" && "$bazel" build --jobs="${VIGIL_JOBS:-1}" --output_groups=code //library/{core,os,access,heap,global,alloc,std})
+    ;;
   ledger)
     check_pin
     [[ -x "$tool" ]] || die "No compiler. Bootstrap or import one first."
@@ -119,5 +124,5 @@ case ${1:-} in
       die "Inconclusive control. Inspect $control/negative.log"
     echo "Proof control rejected. Review $control/negative.log"
     ;;
-  *) die 'Usage: infrastructure/rattle prepare|analyze|bootstrap|import DIR|verify|ledger' ;;
+  *) die 'Usage: infrastructure/rattle prepare|analyze|bootstrap|import DIR|verify|runtime|ledger' ;;
 esac

@@ -1,0 +1,148 @@
+{
+  "cases": 7,
+  "events": 24,
+  "results": [
+    {
+      "name": "baseline",
+      "demo": false,
+      "failures": [],
+      "proof": {
+        "verdict": "accepted"
+      }
+    },
+    {
+      "name": "exact-fit",
+      "demo": false,
+      "failures": [
+        {
+          "name": "exact-fit",
+          "event": 1,
+          "expected": "true 0 0 10",
+          "actual": "false 0 0 0"
+        },
+        {
+          "name": "two-holds",
+          "event": 2,
+          "expected": "true 0 6 4",
+          "actual": "false 0 6 0"
+        }
+      ],
+      "proof": {
+        "verdict": "rejected",
+        "goals": [
+          "returns-clause-complete"
+        ]
+      }
+    },
+    {
+      "name": "ignore-hold",
+      "demo": true,
+      "failures": [
+        {
+          "name": "timeout-retry",
+          "event": 3,
+          "expected": "false 0 80000 0",
+          "actual": "true 0 80000 80000"
+        },
+        {
+          "name": "exact-fit",
+          "event": 2,
+          "expected": "false 0 0 10",
+          "actual": "true 0 1 10"
+        },
+        {
+          "name": "overflow",
+          "event": 2,
+          "expected": "false 0 18446744073709551614 0",
+          "actual": "true 0 18446744073709551614 2"
+        }
+      ],
+      "proof": {
+        "verdict": "rejected",
+        "goals": [
+          "returns-clause-safe"
+        ]
+      }
+    },
+    {
+      "name": "wrap-total",
+      "demo": false,
+      "failures": [
+        {
+          "name": "overflow",
+          "event": 2,
+          "expected": "false 0 18446744073709551614 0",
+          "actual": "true 0 18446744073709551614 2"
+        }
+      ],
+      "proof": {
+        "verdict": "rejected",
+        "goals": [
+          "returns-clause-safe"
+        ]
+      }
+    },
+    {
+      "name": "release-on-timeout",
+      "demo": true,
+      "failures": [
+        {
+          "name": "timeout-retry",
+          "event": 2,
+          "expected": "80000 0 80000 0",
+          "actual": "80000 0 0 0"
+        },
+        {
+          "name": "two-holds",
+          "event": 3,
+          "expected": "4 0 6 4",
+          "actual": "4 0 6 0"
+        }
+      ],
+      "proof": {
+        "verdict": "rejected",
+        "goals": [
+          "returns-clause-unchanged"
+        ]
+      }
+    },
+    {
+      "name": "duplicate-receipt",
+      "demo": false,
+      "failures": [
+        {
+          "name": "duplicate-receipt",
+          "event": 3,
+          "expected": "false 3 0 0",
+          "actual": "true 6 0 0"
+        }
+      ],
+      "proof": {
+        "verdict": "rejected",
+        "goals": [
+          "overflow_add-spent",
+          "returns-clause-bound",
+          "returns-clause-first"
+        ]
+      }
+    },
+    {
+      "name": "reuse-id",
+      "demo": false,
+      "failures": [
+        {
+          "name": "reused-id",
+          "event": 2,
+          "expected": "false 0 3 0",
+          "actual": "true 0 2 0"
+        }
+      ],
+      "proof": {
+        "verdict": "rejected",
+        "goals": [
+          "returns-clause-first"
+        ]
+      }
+    }
+  ]
+}
