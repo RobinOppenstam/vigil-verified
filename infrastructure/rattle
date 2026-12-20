@@ -61,7 +61,17 @@ case ${1:-} in
     mem=$(awk '/^MemTotal:/ {printf "%.0f", $2*1024}' /proc/meminfo)
     cap=$(cat /sys/fs/cgroup/memory.max 2>/dev/null || echo max)
     if [[ $cap != max ]] && (( cap < mem )); then mem=$cap; fi
-    (( mem >= 30*1024*1024*1024 )) || die 'Use a 32 GiB or larger builder'
+    if (( mem < 30*1024*1024*1024 )); then
+      [[ ${VIGIL_LOW_MEMORY:-0} == 1 ]] || die 'Use a 32 GiB builder or see the low-memory experiment'
+      swap=$(awk '/^SwapFree:/ {printf "%.0f", $2*1024}' /proc/meminfo)
+      (( mem >= 14*1024*1024*1024 && swap >= 20*1024*1024*1024 )) ||
+        die 'Low-memory mode needs a dedicated 16 GiB builder with 20 GiB free swap'
+      export JOBS=3 CARGO_BUILD_JOBS=3
+      # Limit the nproc-based optimization workers as well.
+      cpu_list=$(awk '/^Cpus_allowed_list:/ {print $2}' /proc/self/status)
+      [[ $cpu_list == 0-7 ]] || die 'Expected the dedicated 8-vCPU builder'
+      taskset -pc 0-3 "$$"
+    fi
     export CARGO_HOME="$base/cargo" RUSTUP_HOME="$base/rustup" PATH="$base/cargo/bin:$PATH"
     if [[ ! -x "$CARGO_HOME/bin/rustup" ]]; then
       fetch https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-unknown-linux-gnu/rustup-init "$base/bin/rustup-init" dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13

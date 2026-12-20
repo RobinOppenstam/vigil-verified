@@ -26,6 +26,16 @@ infrastructure/rattle bootstrap
 
 This installs an isolated rustup, uses the nightly pinned by upstream, runs all bootstrap stages including the stage 4/5 comparison, and runs the checked cat example. A previous build directory requires a separate fresh VIGIL_HOME. Preserve bootstrap.log and build.time from there. GNU time reports maximum process RSS, not the simultaneous total across processes. A failed smoke test leaves the compiler on the builder for diagnosis.
 
+### Lower-memory experiment
+
+On a dedicated 8-vCPU Linux builder (CPU IDs 0–7) with 16 GiB physical RAM and 24 GiB swap already enabled, the optional command is
+
+```sh
+VIGIL_LOW_MEMORY=1 VIGIL_JOBS=2 infrastructure/rattle bootstrap
+```
+
+This allows a trial below the upstream RAM recommendation. It checks for at least 14 GiB visible memory and 20 GiB free swap, limits Cargo and the reference compiler to three parallel jobs and binds the build to four logical CPUs for stages that use `nproc`. Neither CPU affinity nor job counts impose a hard limit on memory. Swap can slow compilation substantially. This option makes no changes to the host swap configuration. Check `free -h` and `vmstat 5` during the run and retain logs even on failure. Never pass cloud credentials to the build.
+
 ## Bring the compiler back
 
 Copy the builder's export directory over authenticated SSH. Verify the builder identity separately. A checksum alone cannot make a hostile build trustworthy. Never reuse another host's proof or build caches.
