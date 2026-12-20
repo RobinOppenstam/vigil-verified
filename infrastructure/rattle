@@ -110,7 +110,7 @@ case ${1:-} in
     cmp -s "$app/src/lib.rt" "$control/src/lib.rt" && die 'Mutation was not applied'
     app=$control
     if build >"$control/negative.log" 2>&1; then die 'Incorrect exact-fit rule accepted'; fi
-    grep -Eq 'goal (returns|complete)([^[:alnum:]_]|$)' "$control/negative.log" ||
+    grep -Eq 'goal returns-clause-complete([^[:alnum:]_]|$)' "$control/negative.log" ||
       die "Inconclusive control. Inspect $control/negative.log"
     echo "Proof control rejected. Review $control/negative.log"
     ;;
