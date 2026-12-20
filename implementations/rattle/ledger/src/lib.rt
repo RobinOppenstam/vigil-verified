@@ -1,0 +1,125 @@
+// Two distinct billable attempts in one serialized budget period.
+// Each ID can be authorized once. A positive hold means an open attempt.
+#[derive(Drop)]
+pub struct Ledger {
+    limit: u64,
+    spent: u64,
+    a: u64,
+    b: u64,
+    used_a: bool,
+    used_b: bool,
+}
+
+impl Ledger {
+    #[total]
+    pub fn new(limit: u64) -> Ledger
+        ensures cap { result.limit ≡ limit }
+        ensures empty { (result.spent ≡ 0) × (result.a ≡ 0) × (result.b ≡ 0) }
+        ensures fresh { (result.used_a ≡ false) × (result.used_b ≡ false) }
+    {
+        Ledger { limit, spent: 0, a: 0, b: 0, used_a: false, used_b: false }
+    }
+
+    #[total]
+    pub fn reserve(&mut self, second: bool, amount: u64) -> bool
+        requires { self.old.spent + self.old.a + self.old.b ≤ self.old.limit }
+        ensures bound { self.new.spent + self.new.a + self.new.b ≤ self.new.limit }
+        ensures fixed { (self.new.limit ≡ self.old.limit) × (self.new.spent ≡ self.old.spent) }
+        ensures denied { result ≡ false → self.new ≡ self.old }
+        ensures cost { result ≡ true → (0 < amount) × (self.old.spent + self.old.a + self.old.b + amount ≤ self.old.limit) }
+        ensures fits_a { second ≡ false → self.old.used_a ≡ false → 0 < amount → self.old.spent + self.old.a + self.old.b + amount ≤ self.old.limit → result ≡ true }
+        ensures fits_b { second ≡ true → self.old.used_b ≡ false → 0 < amount → self.old.spent + self.old.a + self.old.b + amount ≤ self.old.limit → result ≡ true }
+        ensures first { second ≡ false → result ≡ true → (self.old.used_a ≡ false) × (self.new.used_a ≡ true) × (self.new.a ≡ amount) }
+        ensures retry { second ≡ true → result ≡ true → (self.old.used_b ≡ false) × (self.new.used_b ≡ true) × (self.new.b ≡ amount) }
+        ensures keep_a { second ≡ true → (self.new.a ≡ self.old.a) × (self.new.used_a ≡ self.old.used_a) }
+        ensures keep_b { second ≡ false → (self.new.b ≡ self.old.b) × (self.new.used_b ≡ self.old.used_b) }
+    {
+        if !budget::can_reserve(self.limit, self.spent, self.a + self.b, amount) {
+            return false;
+        }
+        if second {
+            if self.used_b { return false; }
+            self.b = amount;
+            self.used_b = true;
+        } else {
+            if self.used_a { return false; }
+            self.a = amount;
+            self.used_a = true;
+        }
+        true
+    }
+
+    // A client timeout is an observation. It cannot release either hold.
+    #[total]
+    pub fn on_timeout(&self, second: bool) -> u64
+        ensures first { second ≡ false → result ≡ self.now.a }
+        ensures retry { second ≡ true → result ≡ self.now.b }
+    {
+        if second { self.b } else { self.a }
+    }
+
+    // Only a final provider receipt may close a hold. Zero means confirmed free.
+    // Out-of-range charges and repeated receipts leave the account unchanged.
+    #[total]
+    pub fn settle(&mut self, second: bool, charge: u64) -> bool
+        requires { self.old.spent + self.old.a + self.old.b ≤ self.old.limit }
+        ensures bound { self.new.spent + self.new.a + self.new.b ≤ self.new.limit }
+        ensures fixed { (self.new.limit ≡ self.old.limit) × (self.new.used_a ≡ self.old.used_a) × (self.new.used_b ≡ self.old.used_b) }
+        ensures denied { result ≡ false → self.new ≡ self.old }
+        ensures paid { result ≡ true → self.new.spent ≡ self.old.spent + charge }
+        ensures first { second ≡ false → result ≡ true → (0 < self.old.a) × (charge ≤ self.old.a) × (self.new.a ≡ 0) }
+        ensures retry { second ≡ true → result ≡ true → (0 < self.old.b) × (charge ≤ self.old.b) × (self.new.b ≡ 0) }
+        ensures keep_a { second ≡ true → self.new.a ≡ self.old.a }
+        ensures keep_b { second ≡ false → self.new.b ≡ self.old.b }
+        ensures accept_a { second ≡ false → 0 < self.old.a → charge ≤ self.old.a → result ≡ true }
+        ensures accept_b { second ≡ true → 0 < self.old.b → charge ≤ self.old.b → result ≡ true }
+    {
+        if second {
+            if self.b == 0 || charge > self.b { return false; }
+            self.b = 0;
+        } else {
+            if self.a == 0 || charge > self.a { return false; }
+            self.a = 0;
+        }
+        self.spent += charge;
+        true
+    }
+}
+
+// These cases make the checker compose the method contracts in event order.
+#[test]
+#[total]
+fn timeout_then_late_receipt() {
+    let mut account = Ledger::new(100_000);
+    let sent = account.reserve(false, 80_000);
+    prove! { sent ≡ true };
+    let pending = account.on_timeout(false);
+    prove! { pending ≡ 80000 };
+    let retry = account.reserve(true, 80_000);
+    prove! { retry ≡ false };
+    let settled = account.settle(false, 80_000);
+    prove! { settled ≡ true };
+    let duplicate = account.settle(false, 80_000);
+    prove! { duplicate ≡ false };
+    prove! { account.spent ≡ 80000 };
+    let reused = account.reserve(false, 20_000);
+    prove! { reused ≡ false };
+    let exact = account.reserve(true, 20_000);
+    prove! { exact ≡ true };
+}
+
+#[test]
+#[total]
+fn simultaneous_holds() {
+    let mut account = Ledger::new(10);
+    let first = account.reserve(false, 6);
+    let second = account.reserve(true, 4);
+    prove! { (first ≡ true) × (second ≡ true) };
+    let excessive = account.settle(true, 5);
+    prove! { excessive ≡ false };
+    let partial_charge = account.settle(true, 3);
+    prove! { partial_charge ≡ true };
+    let cancelled = account.settle(false, 0);
+    prove! { cancelled ≡ true };
+    prove! { (account.spent ≡ 3) × (account.a ≡ 0) × (account.b ≡ 0) };
+}

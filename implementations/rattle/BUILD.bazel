@@ -2,4 +2,5 @@ load("@rattle//bazel:rules.bzl", "rattle_library")
 
 rattle_library(
     name = "budget",
+    visibility = ["//ledger:__pkg__"],
 )

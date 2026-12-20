@@ -38,10 +38,14 @@ A timeout tells us the client stopped waiting. The provider may still charge for
 
 With Node.js 24 and rustc, run `node infrastructure/check-decisions.mjs` to compare 50,627 cases. For the proof, follow the [toolchain setup](docs/rattle-setup.md) and run `infrastructure/rattle verify`. Rattle is a research preview. Keep deployments and real billing outside this experiment.
 
+## Two-request ledger
+
+On main, the [next experiment](docs/ledger.md) follows two individual requests through timeout, retry and settlement. Run `infrastructure/rattle ledger` with the compiler installed to check both traces. The [v0.1.0 release](https://github.com/RobinOppenstam/vigil-verified/releases/tag/v0.1.0) covers the single-request rule.
+
 ## Roadmap
 
 1. **Decision rule** · Complete for one request. [Read the evidence](docs/v0.1.md).
-2. **Billing events** · Model reservations, settlement, cancellation and repeated receipts. Document assumptions about atomic storage and provider price ceilings.
+2. **Billing events** · Two slots checked. Explore durable updates, receipt reconciliation and more request IDs.
 3. **Coding-agent benchmark** · Freeze the rules, give TypeScript, Rust and Rattle implementations the same hidden scenarios and report failures, repair time and cost. Score proofs separately from tests.
 
 ## Bring a counterexample
