@@ -1,0 +1,13 @@
+// One serialized decision. Amounts are integer microdollars.
+// Contract arithmetic is over natural numbers, including sums above u64::MAX.
+#[total]
+pub fn can_reserve(limit: u64, spent: u64, held: u64, amount: u64) -> bool
+    ensures safe { result ≡ true → (0 < amount) × (spent + held + amount ≤ limit) }
+    ensures complete { 0 < amount → spent + held + amount ≤ limit → result ≡ true }
+{
+    if amount == 0 { return false; }
+    if spent > limit { return false; }
+    let remaining = limit - spent;
+    if held > remaining { return false; }
+    amount <= remaining - held
+}

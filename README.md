@@ -34,6 +34,10 @@ For a fresh request with a positive maximum charge, **allow it if and only if it
 
 A timeout tells us the client stopped waiting. The provider may still charge for the work. Keeping the hold protects the cap but can leave a user waiting indefinitely. The next design question is what evidence should release that hold.
 
+## Rattle experiment
+
+The [first contract](implementations/rattle/src/lib.rt) is a draft. See the [setup guide](docs/rattle-setup.md) for local analysis, cross-checks and the separate compiler build.
+
 ## Roadmap
 
 1. **Decision rule** · Check the Rattle contract against exact fits, arithmetic boundaries and deliberately broken implementations.

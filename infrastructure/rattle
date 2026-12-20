@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+# Separate low-memory preparation from the explicit, multi-hour bootstrap.
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)
+base=${VIGIL_HOME:-$HOME/.local/share/vigil-verified}
+[[ "$base" == /* ]] || { echo 'VIGIL_HOME must be absolute' >&2; exit 1; }
+pin=3237c1496bb7566637d2bacf51c67d8c984d4e56
+up=$base/upstream
+rt=$up/rattle
+tool=$rt/build/rattle
+app=$root/implementations/rattle
+bazel=$base/bin/bazel
+die() { echo "$*" >&2; exit 1; }
+check_pin() {
+  [[ $(git -C "$up" rev-parse HEAD) == "$pin" ]] || die "Wrong upstream revision"
+  [[ -z $(git -C "$up" status --porcelain) ]] || die "Upstream checkout has local changes"
+}
+fetch() {
+  local url=$1 file=$2 sha=$3
+  if [[ ! -f "$file" ]]; then
+    curl -fsSL --retry 3 "$url" -o "$file.part"
+    echo "$sha  $file.part" | sha256sum -c -
+    mv "$file.part" "$file"
+  fi
+  echo "$sha  $file" | sha256sum -c -
+  chmod +x "$file"
+}
+prepare() {
+  [[ $(uname -sm) == 'Linux x86_64' ]] && grep -qw avx2 /proc/cpuinfo || die 'Requires x86-64 Linux with AVX2'
+  for cmd in git curl gcc sha256sum; do command -v "$cmd" >/dev/null || die "Missing $cmd"; done
+  mkdir -p "$base/bin"
+  fetch https://github.com/bazelbuild/bazelisk/releases/download/v1.31.0/bazelisk-linux-amd64 "$bazel" 37c6c243a5a0d2cb6a16a74012c108c47ae9eb5c0455251881e66e7f393a4ce1
+  if [[ ! -e "$up" ]]; then
+    git init -q "$up"
+    git -C "$up" remote add origin https://github.com/anthropics/rattle.git
+    git -C "$up" fetch --depth=1 origin "$pin"
+    git -C "$up" checkout --detach "$pin"
+  fi
+  check_pin
+  (cd "$app" && "$bazel" --version)
+  free -h
+  df -h "$base"
+  if [[ -f /sys/fs/cgroup/memory.max ]]; then echo "Cgroup memory limit (bytes): $(cat /sys/fs/cgroup/memory.max)"; fi
+}
+build() {
+  (cd "$app" && "$bazel" --batch build --jobs="${VIGIL_JOBS:-2}" --define checked=off --override_module="rattle=$rt" "$@" //:budget)
+}
+smoke() {
+  local result
+  result=$(cd "$rt" && printf 'vigil-probe\n' | "$bazel" --batch run --jobs="${VIGIL_JOBS:-2}" --define checked=off //tests/programs/cat)
+  [[ "$result" == vigil-probe ]] || die 'cat output mismatch'
+  echo 'Checked cat round trip passed.'
+}
+case ${1:-} in
+  prepare) prepare ;;
+  analyze) check_pin; build --nobuild ;;
+  bootstrap)
+    prepare
+    [[ ! -e "$tool" && ! -e "$rt/build/stage1" ]] || die "Use a fresh VIGIL_HOME for a new bootstrap"
+    [[ -x /usr/bin/time ]] || die 'Install GNU time'
+    mem=$(awk '/^MemTotal:/ {printf "%.0f", $2*1024}' /proc/meminfo)
+    cap=$(cat /sys/fs/cgroup/memory.max 2>/dev/null || echo max)
+    if [[ $cap != max ]] && (( cap < mem )); then mem=$cap; fi
+    (( mem >= 30*1024*1024*1024 )) || die 'Use a 32 GiB or larger builder'
+    export CARGO_HOME="$base/cargo" RUSTUP_HOME="$base/rustup" PATH="$base/cargo/bin:$PATH"
+    if [[ ! -x "$CARGO_HOME/bin/rustup" ]]; then
+      fetch https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-unknown-linux-gnu/rustup-init "$base/bin/rustup-init" dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13
+      "$base/bin/rustup-init" -y --no-modify-path --default-toolchain none
+    fi
+    (cd "$up/antt" && rustup target add x86_64-unknown-linux-musl)
+    (cd "$rt" && /usr/bin/time -v -o "$base/build.time" ./bootstrap.sh) 2>&1 | tee "$base/bootstrap.log"
+    smoke
+    mkdir -p "$base/export"
+    install -m 755 "$tool" "$base/export/rattle"
+    echo "$pin" > "$base/export/revision"
+    (cd "$base/export" && sha256sum rattle | tee SHA256SUMS)
+    ;;
+  import)
+    check_pin
+    from=${2:?supply trusted export directory}
+    [[ $(cat "$from/revision") == "$pin" ]] || die 'Mismatched revision'
+    digest=$(cut -d' ' -f1 "$from/SHA256SUMS")
+    [[ $digest =~ ^[0-9a-f]{64}$ ]] || die 'Bad digest'
+    mkdir -p "$rt/build"
+    tmp=$(mktemp "$rt/build/import.XXXXXXXX")
+    trap 'rm -f -- "$tmp"' EXIT
+    install -m 755 "$from/rattle" "$tmp"
+    echo "$digest  $tmp" | sha256sum -c -
+    ln -T "$tmp" "$tool" || die 'Refusing to replace an existing compiler'
+    ;;
+  verify)
+    check_pin
+    [[ -x "$tool" ]] || die 'No compiler. Bootstrap or import one first.'
+    smoke
+    build
+    # Run the exact-fit mutant only after an ordinary checked build succeeds.
+    control=$(mktemp -d "$base/negative.XXXXXXXX")
+    cp -r "$app"/{BUILD.bazel,MODULE.bazel,MODULE.bazel.lock,.bazelversion,src,proofs} "$control/"
+    sed -i 's/amount <= remaining - held/amount < remaining - held/' "$control/src/lib.rt"
+    cmp -s "$app/src/lib.rt" "$control/src/lib.rt" && die 'Mutation was not applied'
+    app=$control
+    if build >"$control/negative.log" 2>&1; then die 'Incorrect exact-fit rule accepted'; fi
+    grep -Eq 'goal (returns|complete)([^[:alnum:]_]|$)' "$control/negative.log" ||
+      die "Inconclusive control. Inspect $control/negative.log"
+    echo "Proof control rejected. Review $control/negative.log"
+    ;;
+  *) die 'Usage: infrastructure/rattle prepare|analyze|bootstrap|import DIR|verify' ;;
+esac

@@ -1,0 +1,2 @@
+module(name = "vigil_verified")
+bazel_dep(name = "rattle")

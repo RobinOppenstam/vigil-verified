@@ -4,3 +4,4 @@ coverage/
 build/
 *.log
 .DS_Store
+/implementations/rattle/bazel-*
