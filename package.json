@@ -1,0 +1,10 @@
+{
+  "name": "vigil-verified",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "demo": "node examples/replay.ts",
+    "test": "node --test examples/budget.test.ts"
+  }
+}
