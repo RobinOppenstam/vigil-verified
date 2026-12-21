@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { starter } from '../repair/task.mjs';
+import repaired from '../repair/submissions.json' with { type: 'json' };
 import submissions from './submissions.json' with { type: 'json' };
 
 function typescript(methods) {
@@ -29,21 +31,39 @@ function insertMethods(shared, methods) {
   return shared;
 }
 
-export function replayPilot({ out, pkg, shared, unannotated, execute, score, prove }) {
-  for (const lang of pkg ? ['ts', 'rs', 'rt'] : ['ts']) {
-    const dir = join(out, 'pilot', lang);
-    mkdirSync(dir, { recursive: true });
-    const { methods } = submissions[lang];
-    const code = lang === 'ts' ? typescript(methods) : insertMethods(shared, methods);
-    const body = lang === 'ts' ? code : unannotated(code);
-    const runtime = lang === 'rs' ? body.replace('#[derive(Drop)]', '') : body;
-    const failures = score(execute(dir, lang, runtime));
-    console.log(lang, { failures });
-    assert.deepEqual(failures, []);
-    if (lang === 'rt') {
-      const proof = prove(dir, code, pkg);
-      console.log(proof);
-      assert.equal(proof.verdict, 'accepted');
+export function replayPilot({ out, pkg, shared, unannotated, execute, score, prove, repair }) {
+  for (const phase of repair ? ['starter', 'repaired'] : ['pilot']) {
+    for (const lang of pkg ? ['ts', 'rs', 'rt'] : ['ts']) {
+      const dir = join(out, phase, lang);
+      mkdirSync(dir, { recursive: true });
+      const methods =
+        phase === 'starter' ? starter(lang) : (repair ? repaired : submissions)[lang].methods;
+      const code = lang === 'ts' ? typescript(methods) : insertMethods(shared, methods);
+      const body = lang === 'ts' ? code : unannotated(code);
+      const runtime = lang === 'rs' ? body.replace('#[derive(Drop)]', '') : body;
+      const failures = score(execute(dir, lang, runtime));
+      console.log(
+        phase,
+        lang,
+        failures.map((f) => f.name),
+      );
+      assert.deepEqual(
+        failures.map((f) => f.name),
+        phase === 'starter' ? ['after-charge', 'free-receipt', 'late-timeout'] : [],
+      );
+      if (lang === 'rt') {
+        const proof = prove(dir, code, pkg);
+        console.log(proof);
+        assert.equal(proof.verdict, phase === 'starter' ? 'rejected' : 'accepted');
+        if (phase === 'starter') {
+          assert.deepEqual(proof.goals.toSorted(), [
+            'returns-clause-bound',
+            'returns-clause-cost',
+            'returns-clause-fixed',
+            'returns-then-spent-gt0-clause-retry',
+          ]);
+        }
+      }
     }
   }
 }

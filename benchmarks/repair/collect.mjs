@@ -1,0 +1,28 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import assert from 'node:assert/strict';
+import { repairPrompt, model } from './task.mjs';
+
+const report = { model, effort: 'medium' };
+for (const lang of ['ts', 'rs', 'rt']) {
+  const read = (name) => readFileSync(join(process.argv[2], lang, name), 'utf8');
+  assert.equal(read('prompt'), repairPrompt(lang) + '\n');
+  const { elapsedMs, status, signal } = JSON.parse(read('timing.json'));
+  assert.equal(status, 0);
+  assert.equal(signal, null);
+  const events = read('events')
+    .trim()
+    .split('\n')
+    .map((line) => JSON.parse(line));
+  assert.deepEqual(
+    events.map((e) => e.type),
+    ['thread.started', 'turn.started', 'item.completed', 'turn.completed'],
+  );
+  assert.equal(events[2].item.type, 'agent_message');
+  assert.equal(events[2].item.text.trim(), read('answer').trim());
+  const methods = JSON.parse(read('answer'));
+  assert.deepEqual(Object.keys(methods).sort(), ['on_timeout', 'reserve', 'settle']);
+  for (const body of Object.values(methods)) assert.equal(typeof body, 'string');
+  report[lang] = { elapsedMs, usage: events[3].usage, methods };
+}
+console.log(JSON.stringify(report, null, 2));

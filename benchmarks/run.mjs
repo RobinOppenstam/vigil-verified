@@ -4,7 +4,8 @@ import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
-import { cases } from './cases.mjs';
+import { cases as original } from './cases.mjs';
+import { extra } from './repair/cases.mjs';
 import { variants } from './variants.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -17,6 +18,8 @@ const read = (path) => readFileSync(join(root, path), 'utf8');
 const tsOnly = process.argv.includes('--ts-only');
 const libs = ['core', 'os', 'access', 'heap', 'global', 'alloc', 'std'];
 const rustc = process.env.RUSTC || 'rustc';
+const repair = process.argv.includes('--repair');
+const cases = repair ? [...original, ...extra] : original;
 const rows = cases.flatMap(([name, , events]) =>
   events.map((e, i) => ({
     name,
@@ -194,9 +197,9 @@ try {
       'load("@rattle//bazel:rules.bzl", "rattle_library")\nrattle_library(name="experiment")\n',
     );
   }
-  if (process.argv.includes('--pilot')) {
+  if (repair || process.argv.includes('--pilot')) {
     const { replayPilot } = await import('./pilot/replay.mjs');
-    replayPilot({out, pkg, shared, unannotated, execute, score, prove});
+    replayPilot({out, pkg, shared, unannotated, execute, score, prove, repair});
   } else runMutations();
 } finally {
   if (pkg) rmSync(pkg, { recursive: true, force: true });

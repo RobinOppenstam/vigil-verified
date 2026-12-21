@@ -3,6 +3,8 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { prompt } from './prompt.mjs';
+import { model, repairPrompt } from '../repair/task.mjs';
+const repair = process.argv.includes('--repair');
 
 const out = resolve(process.env.BENCH_OUT || 'build/benchmark');
 mkdirSync(out, { recursive: true });
@@ -11,13 +13,14 @@ console.log(run);
 for (const lang of ['ts', 'rs', 'rt']) {
   const cwd = join(run, lang);
   mkdirSync(cwd);
-  const input = prompt(lang) + '\n';
+  const input = (repair ? repairPrompt(lang) : prompt(lang)) + '\n';
   writeFileSync(join(cwd, 'prompt'), input);
   const start = Date.now();
   const result = spawnSync(
     'codex',
     [
       'exec',
+      ...(repair ? ['--model', model, '-c', 'model_reasoning_effort="medium"'] : []),
       '--ignore-user-config',
       '--ephemeral',
       '--skip-git-repo-check',
