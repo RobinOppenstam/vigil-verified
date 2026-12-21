@@ -1,0 +1,94 @@
+{
+  "starter": {
+    "failures": [
+      {
+        "name": "after-charge",
+        "event": 3,
+        "expected": "false 7 0 0",
+        "actual": "true 7 0 5"
+      },
+      {
+        "name": "free-receipt",
+        "event": 3,
+        "expected": "false 0 0 0",
+        "actual": "true 0 0 1"
+      },
+      {
+        "name": "late-timeout",
+        "event": 4,
+        "expected": "5 6 0 5",
+        "actual": "0 6 0 5"
+      },
+      {
+        "name": "reverse-spend",
+        "event": 3,
+        "expected": "false 12 0 0",
+        "actual": "true 12 8 0"
+      },
+      {
+        "name": "closed-free",
+        "event": 4,
+        "expected": "false 0 0 0",
+        "actual": "true 0 0 18446744073709551615"
+      },
+      {
+        "name": "double-timeout",
+        "event": 4,
+        "expected": "10 21 0 10",
+        "actual": "0 21 0 10"
+      }
+    ],
+    "proof": {
+      "verdict": "rejected",
+      "goals": [
+        "returns-clause-bound",
+        "returns-clause-cost",
+        "returns-then-spent-gt0-clause-retry",
+        "returns-clause-fixed"
+      ]
+    },
+    "passed": false
+  },
+  "test-0": {
+    "failures": [],
+    "proof": {
+      "verdict": "accepted"
+    },
+    "passed": true
+  },
+  "proof-0": {
+    "failures": [],
+    "proof": {
+      "verdict": "accepted"
+    },
+    "passed": true
+  },
+  "proof-1": {
+    "failures": [],
+    "proof": {
+      "verdict": "accepted"
+    },
+    "passed": true
+  },
+  "test-1": {
+    "failures": [],
+    "proof": {
+      "verdict": "accepted"
+    },
+    "passed": true
+  },
+  "test-2": {
+    "failures": [],
+    "proof": {
+      "verdict": "accepted"
+    },
+    "passed": true
+  },
+  "proof-2": {
+    "failures": [],
+    "proof": {
+      "verdict": "accepted"
+    },
+    "passed": true
+  }
+}

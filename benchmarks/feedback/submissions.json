@@ -1,0 +1,94 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "test-0": {
+    "elapsedMs": 11488,
+    "usage": {
+      "input_tokens": 20422,
+      "cached_input_tokens": 12160,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 201,
+      "reasoning_output_tokens": 0
+    },
+    "methods": {
+      "reserve": "if amount == 0 || amount > self.limit - self.spent - self.a - self.b {\n    return false;\n}\nif second {\n    if self.used_b {\n        return false;\n    }\n    self.b = amount;\n    self.used_b = true;\n} else {\n    if self.used_a {\n        return false;\n    }\n    self.a = amount;\n    self.used_a = true;\n}\ntrue",
+      "on_timeout": "if second {\n    self.b\n} else {\n    self.a\n}",
+      "settle": "let hold = if second { self.b } else { self.a };\nif hold == 0 || charge > hold {\n    return false;\n}\nself.spent += charge;\nif second {\n    self.b = 0;\n} else {\n    self.a = 0;\n}\ntrue"
+    }
+  },
+  "proof-0": {
+    "elapsedMs": 10963,
+    "usage": {
+      "input_tokens": 20400,
+      "cached_input_tokens": 12160,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 201,
+      "reasoning_output_tokens": 0
+    },
+    "methods": {
+      "reserve": "if amount == 0 || amount > self.limit - self.spent - self.a - self.b {\n    return false;\n}\nif second {\n    if self.used_b {\n        return false;\n    }\n    self.b = amount;\n    self.used_b = true;\n} else {\n    if self.used_a {\n        return false;\n    }\n    self.a = amount;\n    self.used_a = true;\n}\ntrue",
+      "on_timeout": "if second {\n    self.b\n} else {\n    self.a\n}",
+      "settle": "let hold = if second { self.b } else { self.a };\nif hold == 0 || charge > hold {\n    return false;\n}\nself.spent += charge;\nif second {\n    self.b = 0;\n} else {\n    self.a = 0;\n}\ntrue"
+    }
+  },
+  "proof-1": {
+    "elapsedMs": 11241,
+    "usage": {
+      "input_tokens": 20420,
+      "cached_input_tokens": 12160,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 201,
+      "reasoning_output_tokens": 0
+    },
+    "methods": {
+      "reserve": "if amount == 0 || amount > self.limit - self.spent - self.a - self.b {\n    return false;\n}\nif second {\n    if self.used_b {\n        return false;\n    }\n    self.b = amount;\n    self.used_b = true;\n} else {\n    if self.used_a {\n        return false;\n    }\n    self.a = amount;\n    self.used_a = true;\n}\ntrue",
+      "on_timeout": "if second {\n    self.b\n} else {\n    self.a\n}",
+      "settle": "let hold = if second { self.b } else { self.a };\nif hold == 0 || charge > hold {\n    return false;\n}\nself.spent += charge;\nif second {\n    self.b = 0;\n} else {\n    self.a = 0;\n}\ntrue"
+    }
+  },
+  "test-1": {
+    "elapsedMs": 10888,
+    "usage": {
+      "input_tokens": 20422,
+      "cached_input_tokens": 12160,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 201,
+      "reasoning_output_tokens": 0
+    },
+    "methods": {
+      "reserve": "if amount == 0 || amount > self.limit - self.spent - self.a - self.b {\n    return false;\n}\nif second {\n    if self.used_b {\n        return false;\n    }\n    self.b = amount;\n    self.used_b = true;\n} else {\n    if self.used_a {\n        return false;\n    }\n    self.a = amount;\n    self.used_a = true;\n}\ntrue",
+      "on_timeout": "if second {\n    self.b\n} else {\n    self.a\n}",
+      "settle": "let hold = if second { self.b } else { self.a };\nif hold == 0 || charge > hold {\n    return false;\n}\nself.spent += charge;\nif second {\n    self.b = 0;\n} else {\n    self.a = 0;\n}\ntrue"
+    }
+  },
+  "test-2": {
+    "elapsedMs": 11034,
+    "usage": {
+      "input_tokens": 20429,
+      "cached_input_tokens": 12160,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 201,
+      "reasoning_output_tokens": 0
+    },
+    "methods": {
+      "reserve": "if amount == 0 || amount > self.limit - self.spent - self.a - self.b {\n    return false;\n}\nif second {\n    if self.used_b {\n        return false;\n    }\n    self.b = amount;\n    self.used_b = true;\n} else {\n    if self.used_a {\n        return false;\n    }\n    self.a = amount;\n    self.used_a = true;\n}\ntrue",
+      "on_timeout": "if second {\n    self.b\n} else {\n    self.a\n}",
+      "settle": "let hold = if second { self.b } else { self.a };\nif hold == 0 || charge > hold {\n    return false;\n}\nself.spent += charge;\nif second {\n    self.b = 0;\n} else {\n    self.a = 0;\n}\ntrue"
+    }
+  },
+  "proof-2": {
+    "elapsedMs": 10879,
+    "usage": {
+      "input_tokens": 20404,
+      "cached_input_tokens": 12160,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 201,
+      "reasoning_output_tokens": 0
+    },
+    "methods": {
+      "reserve": "if amount == 0 || amount > self.limit - self.spent - self.a - self.b {\n    return false;\n}\nif second {\n    if self.used_b {\n        return false;\n    }\n    self.b = amount;\n    self.used_b = true;\n} else {\n    if self.used_a {\n        return false;\n    }\n    self.a = amount;\n    self.used_a = true;\n}\ntrue",
+      "on_timeout": "if second {\n    self.b\n} else {\n    self.a\n}",
+      "settle": "let hold = if second { self.b } else { self.a };\nif hold == 0 || charge > hold {\n    return false;\n}\nself.spent += charge;\nif second {\n    self.b = 0;\n} else {\n    self.a = 0;\n}\ntrue"
+    }
+  }
+}

@@ -3,10 +3,12 @@ import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { repairPrompt, model } from './task.mjs';
 
+import { feedbackPrompt, order } from '../feedback/task.mjs';
+const feedback = process.argv.includes('--feedback');
 const report = { model, effort: 'medium' };
-for (const lang of ['ts', 'rs', 'rt']) {
+for (const lang of feedback ? order : ['ts', 'rs', 'rt']) {
   const read = (name) => readFileSync(join(process.argv[2], lang, name), 'utf8');
-  assert.equal(read('prompt'), repairPrompt(lang) + '\n');
+  assert.equal(read('prompt'), (feedback ? feedbackPrompt(lang) : repairPrompt(lang)) + '\n');
   const { elapsedMs, status, signal } = JSON.parse(read('timing.json'));
   assert.equal(status, 0);
   assert.equal(signal, null);

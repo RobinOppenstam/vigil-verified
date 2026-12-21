@@ -20,7 +20,7 @@ function typescript(methods) {
   }\n`;
 }
 
-function insertMethods(shared, methods) {
+export function insertMethods(shared, methods) {
   for (const name of ['reserve', 'on_timeout', 'settle']) {
     const signature = shared.indexOf('    pub fn ' + name + '(');
     const start = shared.indexOf('\n    {\n', signature);

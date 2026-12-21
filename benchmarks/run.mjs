@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { cases as original } from './cases.mjs';
 import { extra } from './repair/cases.mjs';
+import { holdout } from './feedback/holdout.mjs';
 import { variants } from './variants.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -19,7 +20,9 @@ const tsOnly = process.argv.includes('--ts-only');
 const libs = ['core', 'os', 'access', 'heap', 'global', 'alloc', 'std'];
 const rustc = process.env.RUSTC || 'rustc';
 const repair = process.argv.includes('--repair');
-const cases = repair ? [...original, ...extra] : original;
+const feedback = process.argv.includes('--feedback');
+if (feedback && tsOnly) throw Error('Feedback grading requires Rattle');
+const cases = feedback ? [...original, ...extra, ...holdout] : repair ? [...original, ...extra] : original;
 const rows = cases.flatMap(([name, , events]) =>
   events.map((e, i) => ({
     name,
@@ -197,7 +200,10 @@ try {
       'load("@rattle//bazel:rules.bzl", "rattle_library")\nrattle_library(name="experiment")\n',
     );
   }
-  if (repair || process.argv.includes('--pilot')) {
+  if (feedback) {
+    const { replayFeedback } = await import('./feedback/replay.mjs');
+    replayFeedback({ out, pkg, shared, unannotated, execute, score, prove });
+  } else if (repair || process.argv.includes('--pilot')) {
     const { replayPilot } = await import('./pilot/replay.mjs');
     replayPilot({out, pkg, shared, unannotated, execute, score, prove, repair});
   } else runMutations();
