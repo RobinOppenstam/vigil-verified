@@ -1,0 +1,45 @@
+// The driver supplies one Book per period and one Slot per (period, ID).
+#[derive(Drop)]
+struct Book { cap: u64, spent: u64, held: u64 }
+
+#[derive(Drop)]
+struct Slot { used: bool, closed: bool, held: u64, paid: u64, last: u64 }
+
+fn empty() -> Slot {
+    Slot { used: false, closed: false, held: 0, paid: 0, last: 0 }
+}
+
+// Operations 0 reserve, 1 capture, 2 finalize, 3 refund, 4 observe timeout.
+fn apply_event(book: &mut Book, slot: &mut Slot, current: u64, origin: u64, op: u64, seq: u64, amount: u64) -> bool {
+    if !allowed(origin, current, op == 0) { return false; }
+    if op == 0 {
+        if seq != 0 || slot.used || !can_reserve(book.cap, book.spent, book.held, amount) { return false; }
+        book.held += amount;
+        slot.held = amount;
+        slot.used = true;
+        return true;
+    }
+    if !slot.used { return false; }
+    if op == 4 { return !slot.closed; }
+    if !follows(slot.last, seq) { return false; }
+    if op == 3 {
+        if !refundable(slot.paid, amount, slot.closed) { return false; }
+        slot.paid -= amount;
+        book.spent -= amount;
+    } else {
+        if op > 2 || slot.closed || amount > slot.held { return false; }
+        if op == 1 && amount == 0 { return false; }
+        book.spent += amount;
+        slot.paid += amount;
+        if op == 2 {
+            book.held -= slot.held;
+            slot.held = 0;
+            slot.closed = true;
+        } else {
+            book.held -= amount;
+            slot.held -= amount;
+        }
+    }
+    slot.last = seq;
+    true
+}

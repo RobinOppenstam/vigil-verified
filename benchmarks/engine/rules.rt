@@ -1,0 +1,31 @@
+// Receipts are strictly ordered per (period, request).
+#[total]
+pub fn follows(last: u64, seq: u64) -> bool
+    ensures ordered { result ≡ true → last + 1 ≡ seq }
+    ensures live { last + 1 ≡ seq → result ≡ true }
+{
+    if seq == 0 { return false; }
+    seq - 1 == last
+}
+
+// A refund is bounded by the remaining paid balance, including after closure.
+#[total]
+pub fn refundable(paid: u64, amount: u64, closed: bool) -> bool
+    ensures valid { result ≡ true → (0 < amount) × (amount ≤ paid) }
+    ensures available { 0 < amount → amount ≤ paid → result ≡ true }
+{
+    if amount == 0 { return false; }
+    amount <= paid
+}
+
+// New holds are restricted to the current period. Route receipts to their origin.
+#[total]
+pub fn allowed(origin: u64, current: u64, opening: bool) -> bool
+    ensures past { result ≡ true → origin ≤ current }
+    ensures active { opening ≡ true → result ≡ true → origin ≡ current }
+    ensures same { origin ≡ current → result ≡ true }
+    ensures late { opening ≡ false → origin ≤ current → result ≡ true }
+{
+    if origin > current { return false; }
+    !opening || origin == current
+}

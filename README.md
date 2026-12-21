@@ -24,6 +24,10 @@ Three deliberately broken ledgers passed all 24 original events. Four new scenar
 
 Three sessions saw a failing test. Three saw a failed Rattle proof clause. All six returned identical code and passed all 53 events plus the contracts on their first attempt. [Inspect the paired comparison](benchmarks/feedback/README.md) or run `npm run feedback` with Rattle installed.
 
+## What happens after a billing period closes?
+
+The [spending engine](benchmarks/engine/README.md) handles partial charges, refunds and late receipts across two periods. Six one-line repairs passed all 68 events and the checked rules. A separate faulty rule still passed every event while refusing partial refunds after closure. Rattle rejected it. Run `npm run engine` to reproduce the comparison and the new regression.
+
 ## What if the policy changes after approval?
 
 All eight agent reviews made the correct decision when both policy snapshots were visible. In a separate replay, a policy change after approval left two retries within budget but no longer permitted. A strict Sema check blocked both. [Read the policy experiment](benchmarks/policy/README.md) or run `npm run policy`.
@@ -66,7 +70,7 @@ The [ledger experiment](docs/ledger.md) follows two individual requests through 
 
 1. **Decision rule** · Complete for one request. [Read the evidence](docs/v0.1.md).
 2. **Billing events** · Two slots checked. Explore durable updates, receipt reconciliation and more request IDs.
-3. **Coding-agent benchmark** · The first feedback comparison tied. Try independent tasks where a local patch has to preserve a larger implementation.
+3. **Coding-agent benchmark** · Three paired one-line repairs tied. Explore changes spanning several functions and state transitions.
 
 ## Bring a counterexample
 

@@ -112,12 +112,13 @@ function score(stdout) {
   return failures;
 }
 
-function execute(dir, lang, source) {
+function execute(dir, lang, source, main = driver(lang === 'ts'), timing = {}) {
   const isTS = lang === 'ts';
   const file = join(dir, 'replay.' + lang);
-  writeFileSync(file, source + driver(isTS));
+  writeFileSync(file, source + main);
   const exe = join(dir, lang + '-replay');
   const log = file + '.build.log';
+  const compileStart = performance.now();
   if (lang === 'rs') {
     requireSuccess(
       run(rustc, ['--edition=2021', '-C', 'overflow-checks=yes', file, '-o', exe], dir, log),
@@ -145,6 +146,7 @@ function execute(dir, lang, source) {
       log,
     );
   }
+  timing.compileMs = Math.round(performance.now() - compileStart);
   const output = file + '.out';
   return requireSuccess(run(isTS ? process.execPath : exe, isTS ? [file] : [], dir, output), output);
 }
@@ -200,7 +202,11 @@ try {
       'load("@rattle//bazel:rules.bzl", "rattle_library")\nrattle_library(name="experiment")\n',
     );
   }
-  if (feedback) {
+  if (process.argv.includes('--engine')) {
+    assert.ok(pkg, 'Engine requires Rattle');
+    const { replayEngine } = await import('./engine/replay.mjs');
+    replayEngine({out, pkg, unannotated, execute, prove, budget:read('implementations/rattle/src/lib.rt')});
+  } else if (feedback) {
     const { replayFeedback } = await import('./feedback/replay.mjs');
     replayFeedback({ out, pkg, shared, unannotated, execute, score, prove });
   } else if (repair || process.argv.includes('--pilot')) {

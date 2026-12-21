@@ -1,0 +1,158 @@
+{
+  "baseline": {
+    "failures": [],
+    "proof": {
+      "verdict": "accepted"
+    },
+    "compileMs": 35,
+    "runtimeMs": 39,
+    "proofMs": 3158
+  },
+  "sequence": {
+    "failures": [
+      {
+        "name": "interleaved",
+        "line": "- 0A capture 4 5",
+        "expected": "false 45 55 0 0 20 25 2 true false",
+        "actual": "true 50 50 0 0 15 30 4 true false"
+      },
+      {
+        "name": "boundary",
+        "line": "- 0B capture 18446744073709551615 1",
+        "expected": "false 0 18446744073709551615 0 0 1 0 0 true false",
+        "actual": "true 1 18446744073709551614 0 0 0 1 18446744073709551615 true false"
+      },
+      {
+        "name": "reconciliation",
+        "line": "- 0C refund 4 8",
+        "expected": "false 20 63 0 0 31 20 2 true false",
+        "actual": "true 12 63 0 0 31 12 4 true false"
+      }
+    ],
+    "proof": {
+      "verdict": "rejected",
+      "goals": [
+        "returns-clause-ordered"
+      ]
+    },
+    "compileMs": 32,
+    "runtimeMs": 35,
+    "proofMs": 2154
+  },
+  "refund": {
+    "failures": [
+      {
+        "name": "interleaved",
+        "line": "+ 0A refund 5 31",
+        "expected": "true 20 25 0 0 0 0 5 true true",
+        "actual": "false 51 25 0 0 0 31 4 true true"
+      },
+      {
+        "name": "rollover",
+        "line": "+ 0A refund 3 25",
+        "expected": "true 17 0 55 5 0 0 3 true true",
+        "actual": "false 42 0 55 5 0 25 2 true true"
+      },
+      {
+        "name": "boundary",
+        "line": "+ 0A refund 3 18446744073709551614",
+        "expected": "true 1 0 0 0 0 0 3 true true",
+        "actual": "false 18446744073709551615 0 0 0 0 18446744073709551614 2 true true"
+      },
+      {
+        "name": "reconciliation",
+        "line": "+ 0C refund 5 11",
+        "expected": "true 0 32 0 0 0 0 5 true true",
+        "actual": "false 11 32 0 0 0 11 4 true true"
+      }
+    ],
+    "proof": {
+      "verdict": "rejected",
+      "goals": [
+        "returns-clause-available"
+      ]
+    },
+    "compileMs": 33,
+    "runtimeMs": 36,
+    "proofMs": 2035
+  },
+  "period": {
+    "failures": [
+      {
+        "name": "rollover",
+        "line": "+ 0B finalize 1 17",
+        "expected": "true 29 23 0 60 0 17 1 true true",
+        "actual": "false 12 48 0 60 25 0 0 true false"
+      },
+      {
+        "name": "reconciliation",
+        "line": "+ 0B capture 1 27",
+        "expected": "true 27 56 0 83 24 27 1 true false",
+        "actual": "false 0 83 0 83 51 0 0 true false"
+      }
+    ],
+    "proof": {
+      "verdict": "rejected",
+      "goals": [
+        "returns-clause-late"
+      ]
+    },
+    "compileMs": 34,
+    "runtimeMs": 36,
+    "proofMs": 2081
+  },
+  "test-sequence": {
+    "failures": [],
+    "proof": {
+      "verdict": "accepted"
+    },
+    "compileMs": 33,
+    "runtimeMs": 36,
+    "proofMs": 2080
+  },
+  "proof-sequence": {
+    "failures": [],
+    "proof": {
+      "verdict": "accepted"
+    },
+    "compileMs": 34,
+    "runtimeMs": 36,
+    "proofMs": 259
+  },
+  "proof-refund": {
+    "failures": [],
+    "proof": {
+      "verdict": "accepted"
+    },
+    "compileMs": 32,
+    "runtimeMs": 35,
+    "proofMs": 286
+  },
+  "test-refund": {
+    "failures": [],
+    "proof": {
+      "verdict": "accepted"
+    },
+    "compileMs": 33,
+    "runtimeMs": 36,
+    "proofMs": 275
+  },
+  "test-period": {
+    "failures": [],
+    "proof": {
+      "verdict": "accepted"
+    },
+    "compileMs": 31,
+    "runtimeMs": 34,
+    "proofMs": 282
+  },
+  "proof-period": {
+    "failures": [],
+    "proof": {
+      "verdict": "accepted"
+    },
+    "compileMs": 32,
+    "runtimeMs": 35,
+    "proofMs": 266
+  }
+}

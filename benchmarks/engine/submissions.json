@@ -1,0 +1,88 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "test-sequence": {
+    "elapsedMs": 6885,
+    "usage": {
+      "input_tokens": 20537,
+      "cached_input_tokens": 12160,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0
+    },
+    "methods": {
+      "before": "seq > last",
+      "after": "seq - 1 == last"
+    }
+  },
+  "proof-sequence": {
+    "elapsedMs": 7173,
+    "usage": {
+      "input_tokens": 20538,
+      "cached_input_tokens": 12160,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0
+    },
+    "methods": {
+      "before": "seq > last",
+      "after": "seq - 1 == last"
+    }
+  },
+  "proof-refund": {
+    "elapsedMs": 7296,
+    "usage": {
+      "input_tokens": 20545,
+      "cached_input_tokens": 12160,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0
+    },
+    "methods": {
+      "before": "!closed && amount <= paid",
+      "after": "amount <= paid"
+    }
+  },
+  "test-refund": {
+    "elapsedMs": 8674,
+    "usage": {
+      "input_tokens": 20547,
+      "cached_input_tokens": 12160,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0
+    },
+    "methods": {
+      "before": "!closed && amount <= paid",
+      "after": "amount <= paid"
+    }
+  },
+  "test-period": {
+    "elapsedMs": 9044,
+    "usage": {
+      "input_tokens": 20538,
+      "cached_input_tokens": 17664,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0
+    },
+    "methods": {
+      "before": "origin == current",
+      "after": "!opening || origin == current"
+    }
+  },
+  "proof-period": {
+    "elapsedMs": 7293,
+    "usage": {
+      "input_tokens": 20537,
+      "cached_input_tokens": 12160,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0
+    },
+    "methods": {
+      "before": "origin == current",
+      "after": "!opening || origin == current"
+    }
+  }
+}

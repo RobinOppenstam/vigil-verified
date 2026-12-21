@@ -4,11 +4,16 @@ import assert from 'node:assert/strict';
 import { repairPrompt, model } from './task.mjs';
 
 import { feedbackPrompt, order } from '../feedback/task.mjs';
+import { enginePrompt, order as engineOrder } from '../engine/tasks.mjs';
+const engine = process.argv.includes('--engine');
 const feedback = process.argv.includes('--feedback');
 const report = { model, effort: 'medium' };
-for (const lang of feedback ? order : ['ts', 'rs', 'rt']) {
+for (const lang of engine ? engineOrder : feedback ? order : ['ts', 'rs', 'rt']) {
   const read = (name) => readFileSync(join(process.argv[2], lang, name), 'utf8');
-  assert.equal(read('prompt'), (feedback ? feedbackPrompt(lang) : repairPrompt(lang)) + '\n');
+  assert.equal(
+    read('prompt'),
+    (engine ? enginePrompt(lang) : feedback ? feedbackPrompt(lang) : repairPrompt(lang)) + '\n',
+  );
   const { elapsedMs, status, signal } = JSON.parse(read('timing.json'));
   assert.equal(status, 0);
   assert.equal(signal, null);
@@ -23,7 +28,10 @@ for (const lang of feedback ? order : ['ts', 'rs', 'rt']) {
   assert.equal(events[2].item.type, 'agent_message');
   assert.equal(events[2].item.text.trim(), read('answer').trim());
   const methods = JSON.parse(read('answer'));
-  assert.deepEqual(Object.keys(methods).sort(), ['on_timeout', 'reserve', 'settle']);
+  assert.deepEqual(
+    Object.keys(methods).sort(),
+    engine ? ['after', 'before'] : ['on_timeout', 'reserve', 'settle'],
+  );
   for (const body of Object.values(methods)) assert.equal(typeof body, 'string');
   report[lang] = { elapsedMs, usage: events[3].usage, methods };
 }

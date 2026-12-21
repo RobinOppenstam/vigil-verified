@@ -5,6 +5,8 @@ import { resolve, join } from 'node:path';
 import { prompt } from './prompt.mjs';
 import { model, repairPrompt } from '../repair/task.mjs';
 import { feedbackPrompt, order } from '../feedback/task.mjs';
+import { enginePrompt, order as engineOrder } from '../engine/tasks.mjs';
+const engine = process.argv.includes('--engine');
 const feedback = process.argv.includes('--feedback');
 const repair = process.argv.includes('--repair');
 
@@ -12,17 +14,26 @@ const out = resolve(process.env.BENCH_OUT || 'build/benchmark');
 mkdirSync(out, { recursive: true });
 const run = mkdtempSync(join(out, 'capture-'));
 console.log(run);
-for (const lang of feedback ? order : ['ts', 'rs', 'rt']) {
+for (const lang of engine ? engineOrder : feedback ? order : ['ts', 'rs', 'rt']) {
   const cwd = join(run, lang);
   mkdirSync(cwd);
-  const input = (feedback ? feedbackPrompt(lang) : repair ? repairPrompt(lang) : prompt(lang)) + '\n';
+  const input =
+    (engine
+      ? enginePrompt(lang)
+      : feedback
+        ? feedbackPrompt(lang)
+        : repair
+          ? repairPrompt(lang)
+          : prompt(lang)) + '\n';
   writeFileSync(join(cwd, 'prompt'), input);
   const start = Date.now();
   const result = spawnSync(
     'codex',
     [
       'exec',
-      ...(repair || feedback ? ['--model', model, '-c', 'model_reasoning_effort="medium"'] : []),
+      ...(engine || repair || feedback
+        ? ['--model', model, '-c', 'model_reasoning_effort="medium"']
+        : []),
       '--ignore-user-config',
       '--ephemeral',
       '--skip-git-repo-check',
