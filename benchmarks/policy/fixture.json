@@ -1,0 +1,15 @@
+{
+  "root": "81dbbb3776eb2c6e4e45bbe6e1df63cd208c6592d7e445a9ec0226d1e4bee21b",
+  "versions": [
+    {
+      "rule": "Permit a retry exactly when its positive cost plus settled spend plus all outstanding holds fits the cap.",
+      "reference": "sema:VigilRetry#mh:SHA-256:19dd8e022854be3792122315063edbb4e5b3f84168aa8f321d2ec4b3926f1d82",
+      "handshake": "PROCEED"
+    },
+    {
+      "rule": "Permit a retry exactly when its positive cost plus settled spend plus all outstanding holds fits the cap and there are no outstanding holds.",
+      "reference": "sema:VigilRetry#mh:SHA-256:70557a11875ca7841f0af097eba29a3ee1e10cfc1f1863d04c85670f5954dcae",
+      "handshake": "HALT"
+    }
+  ]
+}

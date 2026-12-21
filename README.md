@@ -16,6 +16,10 @@ The timeout demo caught **2 of 6** deliberate bugs. Seven scenarios caught **6 o
 
 In a [first pilot](benchmarks/pilot/README.md), three independent sessions wrote the ledger methods in TypeScript, Rust and Rattle. All three passed 24 events on the first attempt. Rattle also checked the supplied contracts. Replay the saved TypeScript response with `npm run pilot:ts`.
 
+## What if the policy changes after approval?
+
+All eight agent reviews made the correct decision when both policy snapshots were visible. In a separate replay, a policy change after approval left two retries within budget but no longer permitted. A strict Sema check blocked both. [Read the policy experiment](benchmarks/policy/README.md) or run `npm run policy`.
+
 ## Replay the six-cent overspend
 
 Start with a $5.00 cap, $4.70 spent and $0.20 held for unrelated work. Each dispatched attempt eventually costs $0.08. Only the timeout policy changes.
@@ -54,7 +58,7 @@ The [ledger experiment](docs/ledger.md) follows two individual requests through 
 
 1. **Decision rule** · Complete for one request. [Read the evidence](docs/v0.1.md).
 2. **Billing events** · Two slots checked. Explore durable updates, receipt reconciliation and more request IDs.
-3. **Coding-agent benchmark** · Repeat with a pinned model, new private cases and a fixed repair budget. Test whether agents detect policy changes before dispatch.
+3. **Coding-agent benchmark** · Repeat with a pinned model, new private cases and a fixed repair budget. Extend the policy pilot to multi-step workflows.
 
 ## Bring a counterexample
 
