@@ -1,0 +1,22 @@
+// One exclusive transition. A stale snapshot must be retried against fresh state.
+#[derive(Drop)]
+pub struct Account {
+    limit: u64,
+    spent: u64,
+    held: u64,
+}
+
+#[total]
+pub fn commit(book: &mut Account, observed: u64, amount: u64) -> bool
+    requires { book.old.spent + book.old.held ≤ book.old.limit }
+    ensures bound { book.new.spent + book.new.held ≤ book.new.limit }
+    ensures fixed { (book.new.limit ≡ book.old.limit) × (book.new.spent ≡ book.old.spent) }
+    ensures denied { result ≡ false → book.new ≡ book.old }
+    ensures debit { result ≡ true → (observed ≡ book.old.held) × (0 < amount) × (book.new.held ≡ book.old.held + amount) }
+    ensures fits { observed ≡ book.old.held → 0 < amount → book.old.spent + book.old.held + amount ≤ book.old.limit → result ≡ true }
+{
+    if observed != book.held { return false; }
+    if !can_reserve(book.limit, book.spent, observed, amount) { return false; }
+    book.held += amount;
+    true
+}

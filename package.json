@@ -7,7 +7,7 @@
   },
   "scripts": {
     "demo": "node examples/replay.ts",
-    "test": "node --test benchmarks/engine/engine.test.mjs benchmarks/feedback/feedback.test.mjs examples/budget.test.ts benchmarks/policy/policy.test.mjs && node benchmarks/run.mjs --ts-only && node benchmarks/run.mjs --pilot --ts-only && npm run repair:ts",
+    "test": "node --test benchmarks/race/race.test.mjs benchmarks/engine/engine.test.mjs benchmarks/feedback/feedback.test.mjs examples/budget.test.ts benchmarks/policy/policy.test.mjs && node benchmarks/run.mjs --ts-only && node benchmarks/run.mjs --pilot --ts-only && npm run repair:ts",
     "benchmark": "node benchmarks/run.mjs",
     "benchmark:ts": "node benchmarks/run.mjs --ts-only",
     "pilot": "node benchmarks/run.mjs --pilot",
@@ -17,6 +17,8 @@
     "repair": "node benchmarks/run.mjs --repair",
     "repair:ts": "node benchmarks/run.mjs --repair --ts-only",
     "feedback": "node benchmarks/run.mjs --feedback",
-    "engine": "node benchmarks/run.mjs --engine"
+    "engine": "node benchmarks/run.mjs --engine",
+    "race": "node benchmarks/run.mjs --race",
+    "race:sqlite": "node benchmarks/race/sqlite.mjs"
   }
 }

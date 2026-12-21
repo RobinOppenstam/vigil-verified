@@ -1,0 +1,174 @@
+{
+  "proof": {
+    "verdict": "accepted"
+  },
+  "control": {
+    "verdict": "rejected",
+    "goals": [
+      "overflow_add-held",
+      "returns-clause-bound",
+      "returns-clause-debit"
+    ]
+  },
+  "simulation": [
+    {
+      "mode": "naive",
+      "price": 8,
+      "trials": 100000,
+      "overspent": 66667,
+      "totals": {
+        "AABB": 8,
+        "ABAB": 16,
+        "ABBA": 16,
+        "BAAB": 16,
+        "BABA": 16,
+        "BBAA": 8
+      }
+    },
+    {
+      "mode": "atomic",
+      "price": 8,
+      "trials": 100000,
+      "overspent": 0,
+      "totals": {
+        "AABB": 8,
+        "ABAB": 8,
+        "ABBA": 8,
+        "BAAB": 8,
+        "BABA": 8,
+        "BBAA": 8
+      }
+    },
+    {
+      "mode": "checked",
+      "price": 8,
+      "trials": 100000,
+      "overspent": 0,
+      "totals": {
+        "AABB": 8,
+        "ABAB": 8,
+        "ABBA": 8,
+        "BAAB": 8,
+        "BABA": 8,
+        "BBAA": 8
+      }
+    },
+    {
+      "mode": "naive",
+      "price": 5,
+      "trials": 100000,
+      "overspent": 0,
+      "totals": {
+        "AABB": 10,
+        "ABAB": 10,
+        "ABBA": 10,
+        "BAAB": 10,
+        "BABA": 10,
+        "BBAA": 10
+      }
+    },
+    {
+      "mode": "atomic",
+      "price": 5,
+      "trials": 100000,
+      "overspent": 0,
+      "totals": {
+        "AABB": 10,
+        "ABAB": 10,
+        "ABBA": 10,
+        "BAAB": 10,
+        "BABA": 10,
+        "BBAA": 10
+      }
+    },
+    {
+      "mode": "checked",
+      "price": 5,
+      "trials": 100000,
+      "overspent": 0,
+      "totals": {
+        "AABB": 10,
+        "ABAB": 10,
+        "ABBA": 10,
+        "BAAB": 10,
+        "BABA": 10,
+        "BBAA": 10
+      }
+    }
+  ],
+  "rows": [
+    {
+      "price": 8,
+      "held": 0,
+      "ok": true,
+      "next": 8
+    },
+    {
+      "price": 8,
+      "held": 8,
+      "ok": false,
+      "next": 8
+    },
+    {
+      "price": 5,
+      "held": 0,
+      "ok": true,
+      "next": 5
+    },
+    {
+      "price": 5,
+      "held": 5,
+      "ok": true,
+      "next": 10
+    }
+  ],
+  "sqlite": {
+    "sqlite": "3.45.1",
+    "rounds": 200,
+    "serialPairs": 2000,
+    "results": [
+      {
+        "mode": "naive",
+        "cents": 8,
+        "overspent": 200,
+        "both_approved": 200,
+        "median_serial_pair_us": 24.83
+      },
+      {
+        "mode": "atomic",
+        "cents": 8,
+        "overspent": 0,
+        "both_approved": 0,
+        "median_serial_pair_us": 21.13
+      },
+      {
+        "mode": "checked",
+        "cents": 8,
+        "overspent": 0,
+        "both_approved": 0,
+        "median_serial_pair_us": 24.29
+      },
+      {
+        "mode": "naive",
+        "cents": 5,
+        "overspent": 0,
+        "both_approved": 200,
+        "median_serial_pair_us": 39.46
+      },
+      {
+        "mode": "atomic",
+        "cents": 5,
+        "overspent": 0,
+        "both_approved": 200,
+        "median_serial_pair_us": 28.94
+      },
+      {
+        "mode": "checked",
+        "cents": 5,
+        "overspent": 0,
+        "both_approved": 200,
+        "median_serial_pair_us": 39.81
+      }
+    ]
+  }
+}

@@ -32,6 +32,10 @@ The [spending engine](benchmarks/engine/README.md) handles partial charges, refu
 
 All eight agent reviews made the correct decision when both policy snapshots were visible. In a separate replay, a policy change after approval left two retries within budget but no longer permitted. A strict Sema check blocked both. [Read the policy experiment](benchmarks/policy/README.md) or run `npm run policy`.
 
+## What if two agents reserve at once?
+
+Two 8¢ requests can both pass a check against the same 10¢ balance. Four of six simulated schedules overspent with a separate check and write. A conditional update and a checked transition with compare-and-swap both held the cap in 200 forced SQLite races each. [Read the race experiment](benchmarks/race/README.md) or run `npm run race:sqlite` with Node 24 and Python 3.
+
 ## Replay the six-cent overspend
 
 Start with a $5.00 cap, $4.70 spent and $0.20 held for unrelated work. Each dispatched attempt eventually costs $0.08. Only the timeout policy changes.
