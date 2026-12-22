@@ -8,6 +8,10 @@ I'm building a benchmark to see whether an AI coding agent can implement a spend
 
 **v0.1** · Rattle checked the [single-request decision](implementations/rattle/src/lib.rt) and rejected a one-character change that would deny an exact fit. The timeout example is a TypeScript simulation. [Results and counterexample](docs/v0.1.md) · [Reproduce the checks](docs/rattle-setup.md)
 
+## What if the worker dies after billing?
+
+After two crashes the local ledger showed 8¢ spent. The simulated provider billed 8¢ when it honored the saved request key and 24¢ when it ignored it. [Inspect the seven crash points](benchmarks/recovery/README.md) or run `npm run recovery:sqlite` with Python 3 on Linux.
+
 ## Which bugs did the demo miss?
 
 The timeout demo caught **2 of 6** deliberate bugs. Seven scenarios caught **6 of 6** in TypeScript, Rust and Rattle. Rattle also rejected all six against fixed contracts without running the scenarios. [See the comparison](benchmarks/README.md) or run `npm run benchmark:ts` with Node 24.

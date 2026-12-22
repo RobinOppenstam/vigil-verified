@@ -202,7 +202,11 @@ try {
       'load("@rattle//bazel:rules.bzl", "rattle_library")\nrattle_library(name="experiment")\n',
     );
   }
-  if (process.argv.includes('--independent')) {
+  if (process.argv.includes('--recovery')) {
+    assert.ok(pkg, 'Recovery proof requires Rattle');
+    const { replayRecovery } = await import('./recovery/replay.mjs');
+    replayRecovery({ out, pkg, prove });
+  } else if (process.argv.includes('--independent')) {
     assert.ok(pkg, 'Independent verification requires Rattle');
     const { replayIndependent } = await import('./independent/replay.mjs');
     replayIndependent({ out, pkg, execute, prove });

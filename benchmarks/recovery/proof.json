@@ -1,0 +1,11 @@
+{
+  "proof": {
+    "verdict": "accepted"
+  },
+  "control": {
+    "verdict": "rejected",
+    "goals": [
+      "returns-clause-finality"
+    ]
+  }
+}

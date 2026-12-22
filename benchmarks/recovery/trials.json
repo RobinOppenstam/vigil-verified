@@ -1,0 +1,380 @@
+[
+  {
+    "mode": "fresh",
+    "point": "reserve_tx",
+    "before": {
+      "state": "absent",
+      "held": 0,
+      "spent": 0,
+      "charges": 0,
+      "billed": 0
+    },
+    "after": {
+      "state": "done",
+      "held": 0,
+      "spent": 8,
+      "charges": 1,
+      "billed": 8
+    }
+  },
+  {
+    "mode": "fresh",
+    "point": "reserved",
+    "before": {
+      "state": "reserved",
+      "held": 8,
+      "spent": 0,
+      "charges": 0,
+      "billed": 0
+    },
+    "after": {
+      "state": "done",
+      "held": 0,
+      "spent": 8,
+      "charges": 1,
+      "billed": 8
+    }
+  },
+  {
+    "mode": "fresh",
+    "point": "marked",
+    "before": {
+      "state": "pending",
+      "held": 8,
+      "spent": 0,
+      "charges": 0,
+      "billed": 0
+    },
+    "after": {
+      "state": "done",
+      "held": 0,
+      "spent": 8,
+      "charges": 1,
+      "billed": 8
+    }
+  },
+  {
+    "mode": "fresh",
+    "point": "provider_tx",
+    "before": {
+      "state": "pending",
+      "held": 8,
+      "spent": 0,
+      "charges": 0,
+      "billed": 0
+    },
+    "after": {
+      "state": "done",
+      "held": 0,
+      "spent": 8,
+      "charges": 1,
+      "billed": 8
+    }
+  },
+  {
+    "mode": "fresh",
+    "point": "billed",
+    "before": {
+      "state": "pending",
+      "held": 8,
+      "spent": 0,
+      "charges": 1,
+      "billed": 8
+    },
+    "after": {
+      "state": "done",
+      "held": 0,
+      "spent": 8,
+      "charges": 2,
+      "billed": 16
+    }
+  },
+  {
+    "mode": "fresh",
+    "point": "settle_tx",
+    "before": {
+      "state": "pending",
+      "held": 8,
+      "spent": 0,
+      "charges": 1,
+      "billed": 8
+    },
+    "after": {
+      "state": "done",
+      "held": 0,
+      "spent": 8,
+      "charges": 2,
+      "billed": 16
+    }
+  },
+  {
+    "mode": "fresh",
+    "point": "settled",
+    "before": {
+      "state": "done",
+      "held": 0,
+      "spent": 8,
+      "charges": 1,
+      "billed": 8
+    },
+    "after": {
+      "state": "done",
+      "held": 0,
+      "spent": 8,
+      "charges": 1,
+      "billed": 8
+    }
+  },
+  {
+    "mode": "stable",
+    "point": "reserve_tx",
+    "before": {
+      "state": "absent",
+      "held": 0,
+      "spent": 0,
+      "charges": 0,
+      "billed": 0
+    },
+    "after": {
+      "state": "done",
+      "held": 0,
+      "spent": 8,
+      "charges": 1,
+      "billed": 8
+    }
+  },
+  {
+    "mode": "stable",
+    "point": "reserved",
+    "before": {
+      "state": "reserved",
+      "held": 8,
+      "spent": 0,
+      "charges": 0,
+      "billed": 0
+    },
+    "after": {
+      "state": "done",
+      "held": 0,
+      "spent": 8,
+      "charges": 1,
+      "billed": 8
+    }
+  },
+  {
+    "mode": "stable",
+    "point": "marked",
+    "before": {
+      "state": "pending",
+      "held": 8,
+      "spent": 0,
+      "charges": 0,
+      "billed": 0
+    },
+    "after": {
+      "state": "done",
+      "held": 0,
+      "spent": 8,
+      "charges": 1,
+      "billed": 8
+    }
+  },
+  {
+    "mode": "stable",
+    "point": "provider_tx",
+    "before": {
+      "state": "pending",
+      "held": 8,
+      "spent": 0,
+      "charges": 0,
+      "billed": 0
+    },
+    "after": {
+      "state": "done",
+      "held": 0,
+      "spent": 8,
+      "charges": 1,
+      "billed": 8
+    }
+  },
+  {
+    "mode": "stable",
+    "point": "billed",
+    "before": {
+      "state": "pending",
+      "held": 8,
+      "spent": 0,
+      "charges": 1,
+      "billed": 8
+    },
+    "after": {
+      "state": "done",
+      "held": 0,
+      "spent": 8,
+      "charges": 1,
+      "billed": 8
+    }
+  },
+  {
+    "mode": "stable",
+    "point": "settle_tx",
+    "before": {
+      "state": "pending",
+      "held": 8,
+      "spent": 0,
+      "charges": 1,
+      "billed": 8
+    },
+    "after": {
+      "state": "done",
+      "held": 0,
+      "spent": 8,
+      "charges": 1,
+      "billed": 8
+    }
+  },
+  {
+    "mode": "stable",
+    "point": "settled",
+    "before": {
+      "state": "done",
+      "held": 0,
+      "spent": 8,
+      "charges": 1,
+      "billed": 8
+    },
+    "after": {
+      "state": "done",
+      "held": 0,
+      "spent": 8,
+      "charges": 1,
+      "billed": 8
+    }
+  },
+  {
+    "mode": "wait",
+    "point": "reserve_tx",
+    "before": {
+      "state": "absent",
+      "held": 0,
+      "spent": 0,
+      "charges": 0,
+      "billed": 0
+    },
+    "after": {
+      "state": "done",
+      "held": 0,
+      "spent": 8,
+      "charges": 1,
+      "billed": 8
+    }
+  },
+  {
+    "mode": "wait",
+    "point": "reserved",
+    "before": {
+      "state": "reserved",
+      "held": 8,
+      "spent": 0,
+      "charges": 0,
+      "billed": 0
+    },
+    "after": {
+      "state": "done",
+      "held": 0,
+      "spent": 8,
+      "charges": 1,
+      "billed": 8
+    }
+  },
+  {
+    "mode": "wait",
+    "point": "marked",
+    "before": {
+      "state": "pending",
+      "held": 8,
+      "spent": 0,
+      "charges": 0,
+      "billed": 0
+    },
+    "after": {
+      "state": "pending",
+      "held": 8,
+      "spent": 0,
+      "charges": 0,
+      "billed": 0
+    }
+  },
+  {
+    "mode": "wait",
+    "point": "provider_tx",
+    "before": {
+      "state": "pending",
+      "held": 8,
+      "spent": 0,
+      "charges": 0,
+      "billed": 0
+    },
+    "after": {
+      "state": "pending",
+      "held": 8,
+      "spent": 0,
+      "charges": 0,
+      "billed": 0
+    }
+  },
+  {
+    "mode": "wait",
+    "point": "billed",
+    "before": {
+      "state": "pending",
+      "held": 8,
+      "spent": 0,
+      "charges": 1,
+      "billed": 8
+    },
+    "after": {
+      "state": "pending",
+      "held": 8,
+      "spent": 0,
+      "charges": 1,
+      "billed": 8
+    }
+  },
+  {
+    "mode": "wait",
+    "point": "settle_tx",
+    "before": {
+      "state": "pending",
+      "held": 8,
+      "spent": 0,
+      "charges": 1,
+      "billed": 8
+    },
+    "after": {
+      "state": "pending",
+      "held": 8,
+      "spent": 0,
+      "charges": 1,
+      "billed": 8
+    }
+  },
+  {
+    "mode": "wait",
+    "point": "settled",
+    "before": {
+      "state": "done",
+      "held": 0,
+      "spent": 8,
+      "charges": 1,
+      "billed": 8
+    },
+    "after": {
+      "state": "done",
+      "held": 0,
+      "spent": 8,
+      "charges": 1,
+      "billed": 8
+    }
+  }
+]

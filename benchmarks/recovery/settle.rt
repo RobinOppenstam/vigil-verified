@@ -1,0 +1,38 @@
+// One serialized account with a single outstanding operation.
+// The caller must authenticate and correlate the provider's final receipt.
+#[derive(Drop)]
+pub struct Account {
+    limit: u64,
+    spent: u64,
+    held: u64,
+}
+
+#[total]
+pub fn settle(book: &mut Account, confirmed: bool, charge: u64) -> bool
+    requires { book.old.spent + book.old.held ≤ book.old.limit }
+    ensures bound { book.new.spent + book.new.held ≤ book.new.limit }
+    ensures fixed { book.new.limit ≡ book.old.limit }
+    ensures denied { result ≡ false → book.new ≡ book.old }
+    ensures finality { result ≡ true → confirmed ≡ true }
+    ensures active { result ≡ true → 0 < book.old.held }
+    ensures paid { result ≡ true → (charge ≤ book.old.held) × (book.new.spent ≡ book.old.spent + charge) × (book.new.held ≡ 0) }
+    ensures complete { confirmed ≡ true → 0 < book.old.held → charge ≤ book.old.held → result ≡ true }
+{
+    if !confirmed { return false; }
+    if book.held == 0 || charge > book.held { return false; }
+    book.spent += charge;
+    book.held = 0;
+    true
+}
+
+#[total]
+pub fn replay(book: &mut Account, charge: u64) -> bool
+    requires { book.old.spent + book.old.held ≤ book.old.limit }
+    requires { 0 < book.old.held }
+    requires { charge ≤ book.old.held }
+    ensures duplicate { result ≡ false }
+    ensures once { (book.new.spent ≡ book.old.spent + charge) × (book.new.held ≡ 0) }
+{
+    let _first = settle(book, true, charge);
+    settle(book, true, charge)
+}

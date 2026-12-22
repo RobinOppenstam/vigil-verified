@@ -1,0 +1,48 @@
+{
+  "stable": [
+    {
+      "state": "pending",
+      "held": 8,
+      "spent": 0,
+      "charges": 1,
+      "billed": 8
+    },
+    {
+      "state": "pending",
+      "held": 8,
+      "spent": 0,
+      "charges": 1,
+      "billed": 8
+    },
+    {
+      "state": "done",
+      "held": 0,
+      "spent": 8,
+      "charges": 1,
+      "billed": 8
+    }
+  ],
+  "ignored": [
+    {
+      "state": "pending",
+      "held": 8,
+      "spent": 0,
+      "charges": 1,
+      "billed": 8
+    },
+    {
+      "state": "pending",
+      "held": 8,
+      "spent": 0,
+      "charges": 2,
+      "billed": 16
+    },
+    {
+      "state": "done",
+      "held": 0,
+      "spent": 8,
+      "charges": 3,
+      "billed": 24
+    }
+  ]
+}
