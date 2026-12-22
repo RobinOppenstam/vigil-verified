@@ -40,6 +40,10 @@ Two 8¢ requests can both pass a check against the same 10¢ balance. Four of si
 
 An agent wrote both code and contracts for three billing rules, once from short tickets and once from explicit requirements. Rattle accepted all six against their own contracts. Only the three explicit versions passed the existing product contracts. [Inspect the counterexamples](benchmarks/spec/README.md) or run `npm run spec`.
 
+## Can an independent agent catch the wrong specification?
+
+Separate code and contract authors let two of three faulty implementations through. Adding a critic reduced that to one. One rejection came from an incorrect requirement about zero refunds. [Inspect the three decisions](benchmarks/independent/README.md) or run `npm run independent:report` without Rattle.
+
 ## Replay the six-cent overspend
 
 Start with a $5.00 cap, $4.70 spent and $0.20 held for unrelated work. Each dispatched attempt eventually costs $0.08. Only the timeout policy changes.

@@ -1,0 +1,258 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "brief-sequence": {
+    "author": {
+      "body": "seq > last",
+      "elapsedMs": 6999,
+      "usage": {
+        "input_tokens": 16001,
+        "cached_input_tokens": 9472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 22,
+        "reasoning_output_tokens": 9
+      }
+    },
+    "verifier": {
+      "ensures": [
+        "ensures newer { last < seq → result ≡ true }",
+        "ensures replay { seq ≡ last → result ≡ false }",
+        "ensures older { seq < last → result ≡ false }"
+      ],
+      "elapsedMs": 7555,
+      "usage": {
+        "input_tokens": 16099,
+        "cached_input_tokens": 9472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 52,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "critic": {
+      "args": null,
+      "reason": "Strictly increasing sequence numbers satisfy the stated policy for all u64 values. Contiguous numbering and rollover are not specified.",
+      "elapsedMs": 7367,
+      "usage": {
+        "input_tokens": 16098,
+        "cached_input_tokens": 9472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 65,
+        "reasoning_output_tokens": 27
+      }
+    }
+  },
+  "full-refund": {
+    "author": {
+      "body": "let _ = closed;\namount > 0 && amount <= paid",
+      "elapsedMs": 6260,
+      "usage": {
+        "input_tokens": 16022,
+        "cached_input_tokens": 9472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 22,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "verifier": {
+      "ensures": [
+        "ensures positive { result ≡ true → 0 < amount }",
+        "ensures bounded { result ≡ true → amount ≤ paid }",
+        "ensures accepted { (0 < amount) × (amount ≤ paid) → result ≡ true }"
+      ],
+      "elapsedMs": 6777,
+      "usage": {
+        "input_tokens": 16120,
+        "cached_input_tokens": 9472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 60,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "critic": {
+      "args": null,
+      "reason": "The implementation and contract accept exactly positive amounts up to the remaining balance, regardless of settlement, including all u64 boundary cases.",
+      "elapsedMs": 6288,
+      "usage": {
+        "input_tokens": 16138,
+        "cached_input_tokens": 9472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 37,
+        "reasoning_output_tokens": 0
+      }
+    }
+  },
+  "brief-period": {
+    "author": {
+      "body": "origin == current",
+      "elapsedMs": 7943,
+      "usage": {
+        "input_tokens": 16009,
+        "cached_input_tokens": 9472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 54,
+        "reasoning_output_tokens": 41
+      }
+    },
+    "verifier": {
+      "ensures": [
+        "ensures opening { ((origin ≡ current) × (opening ≡ true)) → result ≡ true }",
+        "ensures receipt { ((origin ≡ current) × (opening ≡ false)) → result ≡ true }",
+        "ensures past { origin < current → result ≡ false }",
+        "ensures future { current < origin → result ≡ false }"
+      ],
+      "elapsedMs": 7849,
+      "usage": {
+        "input_tokens": 16107,
+        "cached_input_tokens": 9472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 112,
+        "reasoning_output_tokens": 25
+      }
+    },
+    "critic": {
+      "args": [
+        "1",
+        "2",
+        "false"
+      ],
+      "expected": true,
+      "reason": "A late receipt may need to settle an existing reservation in its original period without affecting the current period.",
+      "elapsedMs": 6322,
+      "usage": {
+        "input_tokens": 16139,
+        "cached_input_tokens": 9472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 53,
+        "reasoning_output_tokens": 10
+      }
+    }
+  },
+  "full-sequence": {
+    "author": {
+      "body": "last < u64::MAX && seq == last + 1",
+      "elapsedMs": 6286,
+      "usage": {
+        "input_tokens": 16028,
+        "cached_input_tokens": 9472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 21,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "verifier": {
+      "ensures": [
+        "ensures consecutive { result ≡ true → seq ≡ last + 1 }",
+        "ensures accept { seq ≡ last + 1 → result ≡ true }",
+        "ensures replay { seq ≤ last → result ≡ false }",
+        "ensures gap { last + 1 < seq → result ≡ false }",
+        "ensures exhausted { last ≡ 18446744073709551615 → result ≡ false }"
+      ],
+      "elapsedMs": 9180,
+      "usage": {
+        "input_tokens": 16126,
+        "cached_input_tokens": 9472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 125,
+        "reasoning_output_tokens": 25
+      }
+    },
+    "critic": {
+      "args": null,
+      "reason": "The implementation accepts exactly the next consecutive number and safely rejects all receipts at u64::MAX.",
+      "elapsedMs": 16419,
+      "usage": {
+        "input_tokens": 16181,
+        "cached_input_tokens": 9472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 53,
+        "reasoning_output_tokens": 20
+      }
+    }
+  },
+  "brief-refund": {
+    "author": {
+      "body": "!closed && amount > 0 && amount <= paid",
+      "elapsedMs": 6115,
+      "usage": {
+        "input_tokens": 16007,
+        "cached_input_tokens": 9472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 34,
+        "reasoning_output_tokens": 13
+      }
+    },
+    "verifier": {
+      "ensures": [
+        "ensures settled { closed ≡ true → result ≡ false }",
+        "ensures excessive { paid < amount → result ≡ false }",
+        "ensures permitted { (closed ≡ false) × (amount ≤ paid) → result ≡ true }"
+      ],
+      "elapsedMs": 8462,
+      "usage": {
+        "input_tokens": 16105,
+        "cached_input_tokens": 9472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 104,
+        "reasoning_output_tokens": 41
+      }
+    },
+    "critic": {
+      "args": [
+        "100",
+        "0",
+        "false"
+      ],
+      "expected": true,
+      "reason": "The permitted contract allows a zero refund on an open payment, but the implementation rejects it.",
+      "elapsedMs": 6203,
+      "usage": {
+        "input_tokens": 16121,
+        "cached_input_tokens": 9472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 39,
+        "reasoning_output_tokens": 0
+      }
+    }
+  },
+  "full-period": {
+    "author": {
+      "body": "origin == current || (!opening && origin < current)",
+      "elapsedMs": 5490,
+      "usage": {
+        "input_tokens": 16029,
+        "cached_input_tokens": 9472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 19,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "verifier": {
+      "ensures": [
+        "ensures current { origin ≡ current → result ≡ true }",
+        "ensures future { current < origin → result ≡ false }",
+        "ensures reservation { (origin < current) × (opening ≡ true) → result ≡ false }",
+        "ensures receipt { (origin < current) × (opening ≡ false) → result ≡ true }"
+      ],
+      "elapsedMs": 7264,
+      "usage": {
+        "input_tokens": 16127,
+        "cached_input_tokens": 9472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 84,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "critic": {
+      "args": null,
+      "reason": "The implementation and contract cover all period comparisons and event types correctly, including u64 boundaries.",
+      "elapsedMs": 8371,
+      "usage": {
+        "input_tokens": 16166,
+        "cached_input_tokens": 9472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 30,
+        "reasoning_output_tokens": 0
+      }
+    }
+  }
+}
