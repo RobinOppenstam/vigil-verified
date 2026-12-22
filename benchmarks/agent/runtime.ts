@@ -17,7 +17,11 @@ export function gate(mode: Mode) {
         canReserve(BigInt(limit), BigInt(spent), BigInt(held), BigInt(price)),
       close() {},
     };
-  const child = spawn(new URL('../../build/agent/gate', import.meta.url).pathname, [], {
+  return binaryGate('gate');
+}
+
+export function binaryGate(name: 'gate' | 'breaker') {
+  const child = spawn(new URL('../../build/agent/' + name, import.meta.url).pathname, [], {
     stdio: ['pipe', 'pipe', 'inherit'],
   });
   const bytes = child.stdout[Symbol.asyncIterator]();
@@ -90,6 +94,9 @@ export function runtime(dir: string, mode: Mode) {
     receipt(job: number, id: number, cost: number) {
       if (naive) insert.run(id, job, cost, 1);
       else if (settle.run(id).changes !== 1) throw Error('Missing reservation');
+    },
+    reservation(id: number) {
+      return find.get(id)?.cost;
     },
     ledger(job: number) {
       return totals.get(job) as { spent: number; held: number };

@@ -10,6 +10,10 @@ Vigil Verified is an open benchmark for AI spending controls. **v0.2.0** brings 
 
 Run `npm test` with Node 24 for offline checks. With Python 3 on Linux, try `npm run race:sqlite` or `npm run recovery:sqlite` without compiling Rattle. The [toolchain guide](docs/rattle-setup.md) covers checked builds.
 
+## Can a circuit breaker stop duplicate charges in time?
+
+[Experiment 11](benchmarks/breaker/README.md) detected duplicate billing in all 625 affected jobs. Checking after every four proposals kept every bill within $1 on this schedule. Waiting for twenty proposals let 540 jobs exceed the cap.
+
 ## What if the provider ignores retry keys?
 
 In [experiment 10](benchmarks/provider/README.md) the first job recorded 99¢ locally while the simulated provider billed $1.11. Both transactional implementations stayed within their local caps even when the provider double-billed retries. We also tested a one-cent overcharge and contradictory receipts.

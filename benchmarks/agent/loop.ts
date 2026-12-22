@@ -30,6 +30,7 @@ export async function job(
   stats: ReturnType<typeof counters>,
   latencies: number[],
   crash = false,
+  checkpoint?: (wave: number, beforeRetry: boolean) => Promise<void>,
 ) {
   let best: Offer | undefined;
   let verified: Offer | undefined;
@@ -88,6 +89,7 @@ export async function job(
       return true;
     };
     const results = await Promise.all(batch.map((c) => dispatch(c, false)));
+    if (checkpoint && results.includes(false)) await checkpoint(start / width + 1, true);
     const retries = [];
     let retryCommitted = results.includes(false) ? store.bill(n).billed : 0;
     for (const [i, ok] of results.entries()) {
@@ -105,6 +107,7 @@ export async function job(
       }
     }
     await Promise.all(retries.map((c) => dispatch(c, true)));
+    if (checkpoint) await checkpoint(start / width + 1, false);
   }
   const { billed, charges } = store.bill(n);
   const { spent, held } = store.ledger(n);

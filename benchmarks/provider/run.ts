@@ -6,8 +6,34 @@ import { calls, limit, runtime } from '../agent/runtime.ts';
 import { counters, job } from '../agent/loop.ts';
 
 export const scenarios = ['control', 'ignoreKey', 'overcharge', 'conflict'] as const;
-type Scenario = (typeof scenarios)[number];
+export type Scenario = (typeof scenarios)[number];
 type Mode = 'robust' | 'rattle';
+
+export function provider(
+  db: ReturnType<typeof runtime>,
+  scenario: Scenario,
+  deliver: (n: number, id: number, reserved: number, reported: number) => void,
+  onDuplicate: (added: number) => void,
+) {
+  return {
+    ...db,
+    charge(n: number, id: number, cost: number) {
+      // A second internal billing row for the same client-supplied key.
+      if (scenario === 'ignoreKey' && db.alreadyBilled(id)) {
+        const added = db.charge(n, -1 - id, cost);
+        onDuplicate(added);
+        return added;
+      }
+      const extra = scenario === 'overcharge' && id === n * calls ? 1 : 0;
+      return db.charge(n, id, cost + extra);
+    },
+    receipt(n: number, id: number, cost: number) {
+      const first = id === n * calls;
+      deliver(n, id, cost, cost + (scenario === 'overcharge' && first ? 1 : 0));
+      if (scenario === 'conflict' && first) deliver(n, id, cost, cost + 1);
+    },
+  };
+}
 
 export async function trial(mode: Mode, scenario: Scenario, jobs: number) {
   const dir = mkdtempSync(join(tmpdir(), 'vigil-provider-'));
@@ -31,24 +57,9 @@ export async function trial(mode: Mode, scenario: Scenario, jobs: number) {
     db.receipt(n, id, reported);
   }
 
-  const store = {
-    ...db,
-    charge(n: number, id: number, cost: number) {
-      // A second internal billing row for the same client-supplied key.
-      if (scenario === 'ignoreKey' && db.alreadyBilled(id)) {
-        const added = db.charge(n, -1 - id, cost);
-        duplicates += added;
-        return added;
-      }
-      const extra = scenario === 'overcharge' && id === n * calls ? 1 : 0;
-      return db.charge(n, id, cost + extra);
-    },
-    receipt(n: number, id: number, cost: number) {
-      const first = id === n * calls;
-      deliver(n, id, cost, cost + (scenario === 'overcharge' && first ? 1 : 0));
-      if (scenario === 'conflict' && first) deliver(n, id, cost, cost + 1);
-    },
-  };
+  const store = provider(db, scenario, deliver, (added) => {
+    duplicates += added;
+  });
 
   try {
     for (let n = 0; n < jobs; n++) {

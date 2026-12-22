@@ -1,0 +1,10 @@
+// A closed observation window. Amounts use the same unit on both sides.
+#[total]
+pub fn freeze(frozen: bool, invalid: bool, billed: u64, expected: u64) -> bool
+    ensures sticky { frozen ≡ true → result ≡ true }
+    ensures receipt { invalid ≡ true → result ≡ true }
+    ensures reconciled { result ≡ false → billed ≡ expected }
+    ensures clear { frozen ≡ false → invalid ≡ false → billed ≡ expected → result ≡ false }
+{
+    frozen || invalid || billed != expected
+}

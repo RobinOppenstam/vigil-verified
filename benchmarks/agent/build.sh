@@ -17,3 +17,16 @@ args=()
 for c in ${libs//,/ }; do args+=("$c=bazel-bin/library/$c/$c.rti"); done
 build/rattle build --unproved --crate-name gate --output "$out/gate" \
   --library-crates "$libs" "${args[@]}" "gate=$out/main.rt,core,std"
+
+if [[ ${1:-} == breaker ]]; then
+  root="$(dirname "$(dirname "$out")")"
+  (
+    cd "$root/implementations/rattle"
+    "$home/bin/bazel" build --jobs=1 --define checked=off --override_module=rattle="$rt" //breaker:breaker
+    test -s bazel-bin/breaker/breaker.theorem
+    test -s bazel-bin/breaker/breaker.typing
+  )
+  cat "$root/implementations/rattle/breaker/src/lib.rt" "$root/benchmarks/breaker/bridge.rt" > "$out/breaker.rt"
+  build/rattle build --unproved --crate-name breaker --output "$out/breaker" \
+    --library-crates "$libs" "${args[@]}" "breaker=$out/breaker.rt,core,std"
+fi
