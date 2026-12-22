@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vigil Verified · AI spending benchmarks</title>
+<meta name="description" content="Try a timeout and explore eight experiments on AI spending limits, Rattle proofs and crash recovery.">
+<meta property="og:title" content="Vigil Verified · AI spending benchmarks">
+<meta property="og:description" content="Two 8¢ calls. One 10¢ budget. Can a formal proof prevent overspending?">
+<meta property="og:image" content="https://robinoppenstam.github.io/vigil-verified/assets/preview.png">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav><a class="brand" href="./"><img width="30" height="30" src="assets/mark.svg" alt="">Vigil Verified</a><span class="version">v0.2</span><a href="#results">Experiments</a><a href="report.html">Report</a><a href="https://github.com/RobinOppenstam/vigil-verified">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div class="copy">
+<div class="eyebrow"><i></i> Interactive benchmark</div>
+<h1>Would you retry?</h1>
+<p>You have <strong>10¢</strong> left. An API call times out. The provider can still bill you. What should happen to the hold?</p>
+<div class="controls"><label for="price">Cost per call <output id="cost" for="price">8¢</output></label>
+<input type="range" id="price" min="1" max="10" value="8" step="1">
+<div role="group" aria-label="Timeout policy"><button id="release" aria-pressed="true">Release the hold</button><button id="keep" aria-pressed="false">Keep the hold</button></div></div>
+</div>
+<div class="instrument"><div class="art"><img src="assets/retry.png" width="290" height="290" alt="" id="object"></div>
+<div class="reading" aria-live="polite"><div id="decision">Retry approved</div><div class="amount"><b id="total">16¢</b> <span id="balance">6¢ over budget</span></div></div></div>
+<div class="scale"><div class="meter" aria-hidden="true"></div><div class="ticks"><span>0¢</span><strong>10¢ cap</strong><span>20¢</span></div></div>
+</section>
+<p class="note">Simulation assumes every dispatched call is billed in full. No API calls are made.</p>
+<section id="results"><div class="section-head"><h2>Experiments <small>08</small></h2><div class="filters" role="group" aria-label="Filter experiments"></div></div>
+<div id="rows"></div></section>
+<footer>Robin Oppenstam · Vigil Verified <a href="report.html">Technical report ↗</a></footer>
+</main>
+<script src="data.js"></script><script src="dashboard.js"></script>
+</body></html>

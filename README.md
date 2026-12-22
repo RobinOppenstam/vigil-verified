@@ -1,12 +1,14 @@
 # Vigil Verified
 
-**An AI request times out. When is it safe to give the user their budget back?**
+[![Vigil Verified — Testing AI spending limits with formal proofs in Rattle](docs/assets/preview.png)](https://robinoppenstam.github.io/vigil-verified/)
 
-You have 10¢ left. A model call reserves 8¢ and times out. You hit retry. The provider can still bill both calls, turning 10¢ of available credit into 16¢ of charges.
+**[Try the simulator](https://robinoppenstam.github.io/vigil-verified/) · [Read the report](https://robinoppenstam.github.io/vigil-verified/report.html) · [Download the PDF](https://robinoppenstam.github.io/vigil-verified/vigil-verified-v0.2.pdf)**
 
-I'm building a benchmark to see whether an AI coding agent can implement a spending rule and prove it in [Rattle](https://github.com/anthropics/rattle). The first challenge is getting the rule right. A guard that denies every request would never overspend.
+You have 10¢ left. An 8¢ API call times out. Is it safe to retry? If the provider bills both calls, you've spent 16¢.
 
-**v0.1** · Rattle checked the [single-request decision](implementations/rattle/src/lib.rt) and rejected a one-character change that would deny an exact fit. The timeout example is a TypeScript simulation. [Results and counterexample](docs/v0.1.md) · [Reproduce the checks](docs/rattle-setup.md)
+Vigil Verified is an open benchmark for AI spending controls. **v0.2.0** brings together eight experiments on coding agents, formal proofs, concurrency and crash recovery. The original agent pilot accompanies experiment 1. The Sema study is a separate follow-up. All charges are simulated.
+
+Run `npm test` with Node 24 for offline checks. With Python 3 on Linux, try `npm run race:sqlite` or `npm run recovery:sqlite` without compiling Rattle. The [toolchain guide](docs/rattle-setup.md) covers checked builds.
 
 ## What if the worker dies after billing?
 
