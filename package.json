@@ -7,7 +7,7 @@
   },
   "scripts": {
     "demo": "node examples/replay.ts",
-    "test": "node --test benchmarks/agent/agent.test.ts benchmarks/recovery/recovery.test.mjs benchmarks/independent/independent.test.mjs benchmarks/spec/spec.test.mjs benchmarks/race/race.test.mjs benchmarks/engine/engine.test.mjs benchmarks/feedback/feedback.test.mjs examples/budget.test.ts benchmarks/policy/policy.test.mjs && node benchmarks/run.mjs --ts-only && node benchmarks/run.mjs --pilot --ts-only && npm run repair:ts",
+    "test": "node --test benchmarks/provider/provider.test.ts benchmarks/agent/agent.test.ts benchmarks/recovery/recovery.test.mjs benchmarks/independent/independent.test.mjs benchmarks/spec/spec.test.mjs benchmarks/race/race.test.mjs benchmarks/engine/engine.test.mjs benchmarks/feedback/feedback.test.mjs examples/budget.test.ts benchmarks/policy/policy.test.mjs && node benchmarks/run.mjs --ts-only && node benchmarks/run.mjs --pilot --ts-only && npm run repair:ts",
     "benchmark": "node benchmarks/run.mjs",
     "benchmark:ts": "node benchmarks/run.mjs --ts-only",
     "pilot": "node benchmarks/run.mjs --pilot",
@@ -25,7 +25,8 @@
     "independent:report": "node benchmarks/independent/report.mjs",
     "recovery:sqlite": "python3 benchmarks/recovery/crash.py",
     "recovery": "npm run recovery:sqlite && node benchmarks/run.mjs --recovery",
-    "agent": "bash benchmarks/agent/build.sh && node benchmarks/agent/run.ts"
+    "agent": "bash benchmarks/agent/build.sh && node benchmarks/agent/run.ts",
+    "provider": "bash benchmarks/agent/build.sh && node benchmarks/provider/run.ts"
   },
   "version": "0.2.0"
 }

@@ -10,6 +10,10 @@ Vigil Verified is an open benchmark for AI spending controls. **v0.2.0** brings 
 
 Run `npm test` with Node 24 for offline checks. With Python 3 on Linux, try `npm run race:sqlite` or `npm run recovery:sqlite` without compiling Rattle. The [toolchain guide](docs/rattle-setup.md) covers checked builds.
 
+## What if the provider ignores retry keys?
+
+In [experiment 10](benchmarks/provider/README.md) the first job recorded 99¢ locally while the simulated provider billed $1.11. Both transactional implementations stayed within their local caps even when the provider double-billed retries. We also tested a one-cent overcharge and contradictory receipts.
+
 ## Can a shopping agent stay under $1?
 
 [Experiment 9](benchmarks/agent/README.md) adds 100,000 simulated proposals per implementation after v0.2.0. With four calls in flight, retries and process crashes, receipt-only accounting exceeded the limit in 2,500 of 2,500 jobs. Transactional TypeScript and the same runtime using Rattle each stayed within budget in every job.

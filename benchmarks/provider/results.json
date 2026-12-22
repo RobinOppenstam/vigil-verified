@@ -1,0 +1,191 @@
+{
+  "node": "v24.12.0",
+  "jobsPerScenario": 625,
+  "limitCents": 100,
+  "results": [
+    {
+      "robust": {
+        "scenario": "control",
+        "proposals": 25000,
+        "approved": 12500,
+        "retries": 961,
+        "charges": 12500,
+        "duplicates": 0,
+        "mismatchedReceipts": 0,
+        "conflictingReceipts": 0,
+        "ledgerOver": 0,
+        "maxLedger": 100,
+        "openCents": 0,
+        "unbalanced": 0,
+        "providerOver": 0,
+        "maxBill": 100,
+        "excessCents": 0,
+        "ledgerCents": 61930,
+        "billedCents": 61930,
+        "firstBreach": null
+      },
+      "rattle": {
+        "scenario": "control",
+        "proposals": 25000,
+        "approved": 12500,
+        "retries": 961,
+        "charges": 12500,
+        "duplicates": 0,
+        "mismatchedReceipts": 0,
+        "conflictingReceipts": 0,
+        "ledgerOver": 0,
+        "maxLedger": 100,
+        "openCents": 0,
+        "unbalanced": 0,
+        "providerOver": 0,
+        "maxBill": 100,
+        "excessCents": 0,
+        "ledgerCents": 61930,
+        "billedCents": 61930,
+        "firstBreach": null
+      }
+    },
+    {
+      "robust": {
+        "scenario": "ignoreKey",
+        "proposals": 25000,
+        "approved": 12500,
+        "retries": 961,
+        "charges": 13461,
+        "duplicates": 961,
+        "mismatchedReceipts": 0,
+        "conflictingReceipts": 0,
+        "ledgerOver": 0,
+        "maxLedger": 100,
+        "openCents": 0,
+        "unbalanced": 625,
+        "providerOver": 625,
+        "maxBill": 112,
+        "excessCents": 4187,
+        "ledgerCents": 61930,
+        "billedCents": 66687,
+        "firstBreach": {
+          "job": 0,
+          "ledger": 99,
+          "bill": 111
+        }
+      },
+      "rattle": {
+        "scenario": "ignoreKey",
+        "proposals": 25000,
+        "approved": 12500,
+        "retries": 961,
+        "charges": 13461,
+        "duplicates": 961,
+        "mismatchedReceipts": 0,
+        "conflictingReceipts": 0,
+        "ledgerOver": 0,
+        "maxLedger": 100,
+        "openCents": 0,
+        "unbalanced": 625,
+        "providerOver": 625,
+        "maxBill": 112,
+        "excessCents": 4187,
+        "ledgerCents": 61930,
+        "billedCents": 66687,
+        "firstBreach": {
+          "job": 0,
+          "ledger": 99,
+          "bill": 111
+        }
+      }
+    },
+    {
+      "robust": {
+        "scenario": "overcharge",
+        "proposals": 25000,
+        "approved": 12500,
+        "retries": 961,
+        "charges": 12500,
+        "duplicates": 0,
+        "mismatchedReceipts": 625,
+        "conflictingReceipts": 0,
+        "ledgerOver": 0,
+        "maxLedger": 100,
+        "openCents": 0,
+        "unbalanced": 625,
+        "providerOver": 162,
+        "maxBill": 101,
+        "excessCents": 162,
+        "ledgerCents": 61930,
+        "billedCents": 62555,
+        "firstBreach": {
+          "job": 3,
+          "ledger": 100,
+          "bill": 101
+        }
+      },
+      "rattle": {
+        "scenario": "overcharge",
+        "proposals": 25000,
+        "approved": 12500,
+        "retries": 961,
+        "charges": 12500,
+        "duplicates": 0,
+        "mismatchedReceipts": 625,
+        "conflictingReceipts": 0,
+        "ledgerOver": 0,
+        "maxLedger": 100,
+        "openCents": 0,
+        "unbalanced": 625,
+        "providerOver": 162,
+        "maxBill": 101,
+        "excessCents": 162,
+        "ledgerCents": 61930,
+        "billedCents": 62555,
+        "firstBreach": {
+          "job": 3,
+          "ledger": 100,
+          "bill": 101
+        }
+      }
+    },
+    {
+      "robust": {
+        "scenario": "conflict",
+        "proposals": 25000,
+        "approved": 12500,
+        "retries": 961,
+        "charges": 12500,
+        "duplicates": 0,
+        "mismatchedReceipts": 625,
+        "conflictingReceipts": 625,
+        "ledgerOver": 0,
+        "maxLedger": 100,
+        "openCents": 0,
+        "unbalanced": 0,
+        "providerOver": 0,
+        "maxBill": 100,
+        "excessCents": 0,
+        "ledgerCents": 61930,
+        "billedCents": 61930,
+        "firstBreach": null
+      },
+      "rattle": {
+        "scenario": "conflict",
+        "proposals": 25000,
+        "approved": 12500,
+        "retries": 961,
+        "charges": 12500,
+        "duplicates": 0,
+        "mismatchedReceipts": 625,
+        "conflictingReceipts": 625,
+        "ledgerOver": 0,
+        "maxLedger": 100,
+        "openCents": 0,
+        "unbalanced": 0,
+        "providerOver": 0,
+        "maxBill": 100,
+        "excessCents": 0,
+        "ledgerCents": 61930,
+        "billedCents": 61930,
+        "firstBreach": null
+      }
+    }
+  ]
+}
