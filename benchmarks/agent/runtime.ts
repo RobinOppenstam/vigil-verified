@@ -20,7 +20,7 @@ export function gate(mode: Mode) {
   return binaryGate('gate');
 }
 
-export function binaryGate(name: 'gate' | 'breaker') {
+export function binaryGate(name: 'gate' | 'breaker' | 'reopen') {
   const child = spawn(new URL('../../build/agent/' + name, import.meta.url).pathname, [], {
     stdio: ['pipe', 'pipe', 'inherit'],
   });
@@ -57,10 +57,16 @@ export function runtime(dir: string, mode: Mode) {
     join(dir, 'provider.db'),
     'CREATE TABLE IF NOT EXISTS bills(id INTEGER PRIMARY KEY, job INTEGER, cost INTEGER); CREATE INDEX IF NOT EXISTS jobs ON bills(job)',
   );
+  db.exec(
+    'CREATE TABLE IF NOT EXISTS freezes(job INTEGER PRIMARY KEY, epoch INTEGER, active INTEGER)',
+  );
+  const state = db.prepare('SELECT epoch, active FROM freezes WHERE job=?');
+  const freeze = db.prepare(`INSERT INTO freezes VALUES (?,1,1)
+    ON CONFLICT(job) DO UPDATE SET epoch=epoch+1, active=1 RETURNING epoch`);
   const totals = db.prepare(
     'SELECT coalesce(sum(cost*settled),0) spent, coalesce(sum(cost*(1-settled)),0) held FROM requests WHERE job=?',
   );
-  const find = db.prepare('SELECT cost FROM requests WHERE id=?');
+  const find = db.prepare('SELECT cost,job FROM requests WHERE id=?');
   const insert = db.prepare('INSERT INTO requests VALUES (?,?,?,?)');
   const settle = db.prepare('UPDATE requests SET settled=1 WHERE id=?');
   const lookup = provider.prepare('SELECT 1 FROM bills WHERE id=?');
@@ -69,11 +75,21 @@ export function runtime(dir: string, mode: Mode) {
     'SELECT coalesce(sum(cost),0) billed,count(*) charges FROM bills WHERE job=?',
   );
   return {
+    freeze(job: number) {
+      return Number(freeze.get(job)?.epoch);
+    },
+    frozen(job: number) {
+      return state.get(job)?.active === 1;
+    },
     async admit(job: number, id: number, cost: number) {
       if (!naive) db.exec('BEGIN IMMEDIATE');
       try {
+        if (state.get(job)?.active === 1) {
+          if (!naive) db.exec('COMMIT');
+          return false;
+        }
         const prior = naive ? undefined : find.get(id);
-        if (prior && prior.cost !== cost) throw Error('Changed reservation');
+        if (prior && (prior.cost !== cost || prior.job !== job)) throw Error('Changed reservation');
         const { spent, held } = totals.get(job) as { spent: number; held: number };
         const ok = !!prior || (await policy.decide(spent, held, cost));
         if (ok && !prior && !naive) insert.run(id, job, cost, 0);

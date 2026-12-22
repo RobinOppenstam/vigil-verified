@@ -1,0 +1,72 @@
+{
+  "node": "v24.12.0",
+  "mode": "rattle",
+  "jobsPerCase": 100,
+  "checkpoints": [
+    "freeze",
+    "midway",
+    "committed"
+  ],
+  "restartMs": 101.43,
+  "results": [
+    {
+      "scenario": "confirmed",
+      "opened": 100,
+      "wrongOpens": 0,
+      "blockedChecks": 198,
+      "resumed": 100
+    },
+    {
+      "scenario": "delayed",
+      "opened": 100,
+      "wrongOpens": 0,
+      "blockedChecks": 200,
+      "resumed": 100
+    },
+    {
+      "scenario": "stale",
+      "opened": 0,
+      "wrongOpens": 0,
+      "blockedChecks": 200,
+      "resumed": 0
+    },
+    {
+      "scenario": "provisional",
+      "opened": 0,
+      "wrongOpens": 0,
+      "blockedChecks": 200,
+      "resumed": 0
+    },
+    {
+      "scenario": "missing",
+      "opened": 0,
+      "wrongOpens": 0,
+      "blockedChecks": 200,
+      "resumed": 0
+    },
+    {
+      "scenario": "duplicate",
+      "opened": 0,
+      "wrongOpens": 0,
+      "blockedChecks": 200,
+      "resumed": 0
+    },
+    {
+      "scenario": "overcharge",
+      "opened": 0,
+      "wrongOpens": 0,
+      "blockedChecks": 200,
+      "resumed": 0
+    },
+    {
+      "scenario": "offset",
+      "opened": 0,
+      "wrongOpens": 0,
+      "blockedChecks": 200,
+      "resumed": 0
+    }
+  ],
+  "samples": 199,
+  "p50ms": 2.7845,
+  "p95ms": 3.6188
+}

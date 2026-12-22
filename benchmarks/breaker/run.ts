@@ -72,6 +72,7 @@ export async function trial(
           assert.equal(frozen, reference);
         } else frozen = reference;
         if (!frozen) return;
+        db.freeze(n);
         freezes++;
         waves[wave] = (waves[wave] ?? 0) + 1;
         snapshot = billed;

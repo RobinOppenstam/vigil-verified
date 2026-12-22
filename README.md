@@ -10,6 +10,10 @@ Vigil Verified is an open benchmark for AI spending controls. **v0.2.0** brings 
 
 Run `npm test` with Node 24 for offline checks. With Python 3 on Linux, try `npm run race:sqlite` or `npm run recovery:sqlite` without compiling Rattle. The [toolchain guide](docs/rattle-setup.md) covers checked builds.
 
+## When can a frozen budget reopen?
+
+[Experiment 12](benchmarks/reopen/README.md) killed workers before, during and after recovery. All 200 jobs with confirmed evidence resumed. All 600 uncertain jobs stayed frozen, including 100 with matching totals and wrong individual charges.
+
 ## Can a circuit breaker stop duplicate charges in time?
 
 [Experiment 11](benchmarks/breaker/README.md) detected duplicate billing in all 625 affected jobs. Checking after every four proposals kept every bill within $1 on this schedule. Waiting for twenty proposals let 540 jobs exceed the cap.

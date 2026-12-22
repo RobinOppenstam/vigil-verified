@@ -8,3 +8,13 @@ pub fn freeze(frozen: bool, invalid: bool, billed: u64, expected: u64) -> bool
 {
     frozen || invalid || billed != expected
 }
+
+// A separate recovery transition after the provider closes the disputed window.
+#[total]
+pub fn reopen(frozen: bool, current: bool, final_report: bool, matched: bool, billed: u64, expected: u64) -> bool
+    ensures authorized { result ≡ true → (frozen ≡ true) × (current ≡ true) × (final_report ≡ true) × (matched ≡ true) }
+    ensures balanced { result ≡ true → (billed ≡ expected) × (billed ≤ 100) }
+    ensures complete { frozen ≡ true → current ≡ true → final_report ≡ true → matched ≡ true → billed ≡ expected → billed ≤ 100 → result ≡ true }
+{
+    frozen && current && final_report && matched && billed == expected && billed <= 100
+}

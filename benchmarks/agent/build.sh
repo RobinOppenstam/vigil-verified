@@ -18,7 +18,7 @@ for c in ${libs//,/ }; do args+=("$c=bazel-bin/library/$c/$c.rti"); done
 build/rattle build --unproved --crate-name gate --output "$out/gate" \
   --library-crates "$libs" "${args[@]}" "gate=$out/main.rt,core,std"
 
-if [[ ${1:-} == breaker ]]; then
+if [[ ${1:-} == breaker || ${1:-} == reopen ]]; then
   root="$(dirname "$(dirname "$out")")"
   (
     cd "$root/implementations/rattle"
@@ -26,7 +26,11 @@ if [[ ${1:-} == breaker ]]; then
     test -s bazel-bin/breaker/breaker.theorem
     test -s bazel-bin/breaker/breaker.typing
   )
-  cat "$root/implementations/rattle/breaker/src/lib.rt" "$root/benchmarks/breaker/bridge.rt" > "$out/breaker.rt"
-  build/rattle build --unproved --crate-name breaker --output "$out/breaker" \
-    --library-crates "$libs" "${args[@]}" "breaker=$out/breaker.rt,core,std"
+  targets=(breaker)
+  if [[ $1 == reopen ]]; then targets+=(reopen); fi
+  for target in "${targets[@]}"; do
+    cat "$root/implementations/rattle/breaker/src/lib.rt" "$root/benchmarks/$target/bridge.rt" > "$out/$target.rt"
+    build/rattle build --unproved --crate-name "$target" --output "$out/$target" \
+      --library-crates "$libs" "${args[@]}" "$target=$out/$target.rt,core,std"
+  done
 fi
