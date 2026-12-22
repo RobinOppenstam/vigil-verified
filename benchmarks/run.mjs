@@ -202,7 +202,11 @@ try {
       'load("@rattle//bazel:rules.bzl", "rattle_library")\nrattle_library(name="experiment")\n',
     );
   }
-  if (process.argv.includes('--race')) {
+  if (process.argv.includes('--spec')) {
+    assert.ok(pkg, 'Specification checks require Rattle');
+    const { replaySpec } = await import('./spec/replay.mjs');
+    replaySpec({out, pkg, execute, prove});
+  } else if (process.argv.includes('--race')) {
     assert.ok(pkg, 'Race requires Rattle');
     const { replayRace } = await import('./race/replay.mjs');
     replayRace({out, pkg, unannotated, execute, prove, budget:read('implementations/rattle/src/lib.rt')});

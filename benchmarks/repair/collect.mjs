@@ -5,14 +5,22 @@ import { repairPrompt, model } from './task.mjs';
 
 import { feedbackPrompt, order } from '../feedback/task.mjs';
 import { enginePrompt, order as engineOrder } from '../engine/tasks.mjs';
+import { specPrompt, order as specOrder } from '../spec/tasks.mjs';
+const spec = process.argv.includes('--spec');
 const engine = process.argv.includes('--engine');
 const feedback = process.argv.includes('--feedback');
 const report = { model, effort: 'medium' };
-for (const lang of engine ? engineOrder : feedback ? order : ['ts', 'rs', 'rt']) {
+for (const lang of spec ? specOrder : engine ? engineOrder : feedback ? order : ['ts', 'rs', 'rt']) {
   const read = (name) => readFileSync(join(process.argv[2], lang, name), 'utf8');
   assert.equal(
     read('prompt'),
-    (engine ? enginePrompt(lang) : feedback ? feedbackPrompt(lang) : repairPrompt(lang)) + '\n',
+    (spec
+      ? specPrompt(lang)
+      : engine
+        ? enginePrompt(lang)
+        : feedback
+          ? feedbackPrompt(lang)
+          : repairPrompt(lang)) + '\n',
   );
   const { elapsedMs, status, signal } = JSON.parse(read('timing.json'));
   assert.equal(status, 0);
@@ -28,6 +36,14 @@ for (const lang of engine ? engineOrder : feedback ? order : ['ts', 'rs', 'rt'])
   assert.equal(events[2].item.type, 'agent_message');
   assert.equal(events[2].item.text.trim(), read('answer').trim());
   const methods = JSON.parse(read('answer'));
+  if (spec) {
+    assert.deepEqual(Object.keys(methods).sort(), ['body', 'ensures']);
+    assert.ok(
+      typeof methods.body === 'string' && Array.isArray(methods.ensures) && methods.ensures.length,
+    );
+    report[lang] = { elapsedMs, usage: events[3].usage, ...methods };
+    continue;
+  }
   assert.deepEqual(
     Object.keys(methods).sort(),
     engine ? ['after', 'before'] : ['on_timeout', 'reserve', 'settle'],

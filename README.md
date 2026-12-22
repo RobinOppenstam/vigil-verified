@@ -36,6 +36,10 @@ All eight agent reviews made the correct decision when both policy snapshots wer
 
 Two 8¢ requests can both pass a check against the same 10¢ balance. Four of six simulated schedules overspent with a separate check and write. A conditional update and a checked transition with compare-and-swap both held the cap in 200 forced SQLite races each. [Read the race experiment](benchmarks/race/README.md) or run `npm run race:sqlite` with Node 24 and Python 3.
 
+## Who checks the specification?
+
+An agent wrote both code and contracts for three billing rules, once from short tickets and once from explicit requirements. Rattle accepted all six against their own contracts. Only the three explicit versions passed the existing product contracts. [Inspect the counterexamples](benchmarks/spec/README.md) or run `npm run spec`.
+
 ## Replay the six-cent overspend
 
 Start with a $5.00 cap, $4.70 spent and $0.20 held for unrelated work. Each dispatched attempt eventually costs $0.08. Only the timeout policy changes.

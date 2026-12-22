@@ -1,0 +1,105 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "brief-sequence": {
+    "elapsedMs": 7023,
+    "usage": {
+      "input_tokens": 16126,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 58,
+      "reasoning_output_tokens": 0
+    },
+    "ensures": [
+      "ensures newer { last < seq → result ≡ true }",
+      "ensures replay { seq ≡ last → result ≡ false }",
+      "ensures older { seq < last → result ≡ false }"
+    ],
+    "body": "seq > last"
+  },
+  "full-refund": {
+    "elapsedMs": 8042,
+    "usage": {
+      "input_tokens": 16147,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 71,
+      "reasoning_output_tokens": 0
+    },
+    "ensures": [
+      "ensures positive { result ≡ true → 0 < amount }",
+      "ensures bounded { result ≡ true → amount ≤ paid }",
+      "ensures acceptance { (0 < amount) × (amount ≤ paid) → result ≡ true }"
+    ],
+    "body": "amount > 0 && amount <= paid"
+  },
+  "brief-period": {
+    "elapsedMs": 9018,
+    "usage": {
+      "input_tokens": 16134,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 121,
+      "reasoning_output_tokens": 13
+    },
+    "ensures": [
+      "ensures isolation { result ≡ true → origin ≡ current }",
+      "ensures reservation { (origin ≡ current) × (opening ≡ true) → result ≡ true }",
+      "ensures receipt { (origin ≡ current) × (opening ≡ false) → result ≡ true }",
+      "ensures expired { origin < current → result ≡ false }",
+      "ensures future { current < origin → result ≡ false }"
+    ],
+    "body": "origin == current"
+  },
+  "full-sequence": {
+    "elapsedMs": 9288,
+    "usage": {
+      "input_tokens": 16153,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 151,
+      "reasoning_output_tokens": 54
+    },
+    "ensures": [
+      "ensures accept { seq ≡ last + 1 → result ≡ true }",
+      "ensures consecutive { result ≡ true → seq ≡ last + 1 }",
+      "ensures replay { seq ≤ last → result ≡ false }",
+      "ensures gap { last + 1 < seq → result ≡ false }"
+    ],
+    "body": "if last < seq { seq - last == 1 } else { false }"
+  },
+  "brief-refund": {
+    "elapsedMs": 9249,
+    "usage": {
+      "input_tokens": 16132,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 114,
+      "reasoning_output_tokens": 15
+    },
+    "ensures": [
+      "ensures settled { closed ≡ true → result ≡ false }",
+      "ensures excessive { paid < amount → result ≡ false }",
+      "ensures empty { amount ≡ 0 → result ≡ false }",
+      "ensures permitted { (closed ≡ false) × (0 < amount) × (amount ≤ paid) → result ≡ true }"
+    ],
+    "body": "!closed && amount > 0 && amount <= paid"
+  },
+  "full-period": {
+    "elapsedMs": 13990,
+    "usage": {
+      "input_tokens": 16154,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 106,
+      "reasoning_output_tokens": 0
+    },
+    "ensures": [
+      "ensures current_period { origin ≡ current → result ≡ true }",
+      "ensures past_reservation { (origin < current) × (opening ≡ true) → result ≡ false }",
+      "ensures past_receipt { (origin < current) × (opening ≡ false) → result ≡ true }",
+      "ensures future_event { current < origin → result ≡ false }"
+    ],
+    "body": "if opening { origin == current } else { origin <= current }"
+  }
+}
