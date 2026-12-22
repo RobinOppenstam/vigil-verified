@@ -1,5 +1,5 @@
 const repo = 'https://github.com/RobinOppenstam/vigil-verified';
-const evidence = repo + '/tree/v0.2.0/benchmarks/';
+const evidence = repo + '/tree/v0.3.0/benchmarks/';
 const studies = [
   [
     'Mutation testing',
@@ -72,5 +72,41 @@ const studies = [
     'Across seven forced crash points, fresh retry keys produced two duplicate bills. Keeping the same key avoided duplicates when the simulated provider honored it. Waiting for confirmation left four holds unresolved.',
     'In a separate double-crash control, the ledger recorded 8¢ while the simulated provider billed 24¢ when it ignored the saved key. Rattle verified a local settlement model. Correct identity matching and provider deduplication were external assumptions.',
     'npm run recovery',
+  ],
+  [
+    'A $1 shopping agent',
+    'Agents',
+    '2,500 caps exceeded',
+    'agent',
+    'A scripted agent searched stores and verified offers. Counting receipts alone exceeded $1 in all 2,500 jobs. Both transactional clients stayed within the cap, including after five forced restarts each.',
+    'Each client received 100,000 proposals in waves of four. The TypeScript client processed 12,559 proposals per second. Calling Rattle through a separate process yielded 4,640. This includes communication overhead. All charges were simulated.',
+    'npm run agent',
+  ],
+  [
+    'Broken provider promises',
+    'Systems',
+    '99¢ recorded, $1.11 billed',
+    'provider',
+    'The first job recorded 99¢ while the provider billed $1.11. Billing each retry again pushed every one of 625 jobs over budget. Adding one cent to the first call pushed 162 jobs over.',
+    'Both transactional clients produced the same counts. Conflicting receipts left the bill unchanged and passed through the runtime unnoticed. A separate observer caught all 625 conflicts.',
+    'npm run provider',
+  ],
+  [
+    'When to freeze spending',
+    'Systems',
+    '540 overruns down to 0',
+    'breaker',
+    'Checking the provider bill every 20 proposals detected all 625 jobs with duplicate charges. By then 540 had exceeded $1. Checking every four kept all bills within the cap, even though duplicates still cost $31.45.',
+    'Earlier freezes reduced the number of jobs that verified an offer from 625 to 432. Rattle checked when the observed inputs must trigger a freeze. The host determined when to look.',
+    'npm run breaker',
+  ],
+  [
+    'Reopening a frozen budget',
+    'Proofs',
+    '200 resumed, 600 held',
+    'reopen',
+    'After three process kills across the run, 200 jobs with current, final and matching evidence resumed. All 600 uncertain jobs stayed frozen. In 100 of them, two wrong charges added up to the right total.',
+    'SQLite committed settlement and reopening together. Rattle checked the decision given the evidence flags. The host matched individual rows. The simulator could lock both databases and assumed trustworthy final reports.',
+    'npm run reopen',
   ],
 ];

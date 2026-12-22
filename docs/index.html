@@ -2,15 +2,15 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vigil Verified · AI spending benchmarks</title>
-<meta name="description" content="Try a timeout and explore eight experiments on AI spending limits, Rattle proofs and crash recovery.">
+<meta name="description" content="Try a timeout and explore twelve experiments on AI spending limits, Rattle proofs and crash recovery.">
 <meta property="og:title" content="Vigil Verified · AI spending benchmarks">
-<meta property="og:description" content="Two 8¢ calls. One 10¢ budget. Can a formal proof prevent overspending?">
+<meta property="og:description" content="625 jobs. One dollar each. Can you stop double billing before the money runs out?">
 <meta property="og:image" content="https://robinoppenstam.github.io/vigil-verified/assets/preview.png">
 <meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><nav><a class="brand" href="./"><img width="30" height="30" src="assets/mark.svg" alt="">Vigil Verified</a><span class="version">v0.2</span><a href="#results">Experiments</a><a href="report.html">Report</a><a href="https://github.com/RobinOppenstam/vigil-verified">GitHub ↗</a></nav></header>
+<header><nav><a class="brand" href="./"><img width="30" height="30" src="assets/mark.svg" alt="">Vigil Verified</a><span class="version">v0.3</span><a href="#results">Experiments</a><a href="report.html">Report</a><a href="https://github.com/RobinOppenstam/vigil-verified">GitHub ↗</a></nav></header>
 <main>
 <section class="hero">
 <div class="copy">
@@ -25,10 +25,31 @@
 <div class="reading" aria-live="polite"><div id="decision">Retry approved</div><div class="amount"><b id="total">16¢</b> <span id="balance">6¢ over budget</span></div></div></div>
 <div class="scale"><div class="meter" aria-hidden="true"></div><div class="ticks"><span>0¢</span><strong>10¢ cap</strong><span>20¢</span></div></div>
 </section>
-<p class="note">Simulation assumes every dispatched call is billed in full. No API calls are made.</p>
-<section id="results"><div class="section-head"><h2>Experiments <small>08</small></h2><div class="filters" role="group" aria-label="Filter experiments"></div></div>
+<p class="note">Simulation assumes every dispatched call is billed in full. No API calls are made. <a href="#faults">Try provider faults ↓</a></p>
+<section id="faults" aria-labelledby="challenge">
+<div class="settings">
+<div class="eyebrow">Provider simulator · $1 per job</div>
+<h2 id="challenge">How late is too late?</h2>
+<p>Run 625 shopping jobs. Change how the provider bills the agent and how often the agent checks its balance.</p>
+<div class="controls">
+<label for="fault">Provider behavior</label>
+<select id="fault"><option value="ignoreKey">Charge again on retry</option><option value="overcharge">Add 1¢ to the first charge</option><option value="conflict">Send conflicting receipts</option><option value="control">Honor the contract</option></select>
+<div id="frequency">Billing check interval</div>
+<div id="interval" role="group" aria-labelledby="frequency"><button value="0">Off</button><button value="20">20 proposals</button><button value="4">4 proposals</button></div>
+</div>
+<p id="reason"></p>
+</div>
+<div class="outcome" aria-live="polite" aria-atomic="true">
+<div class="count"><b id="breaches"></b> / 625 jobs over budget</div>
+<div id="matrix" aria-hidden="true"></div>
+<div class="key"><span>Within cap</span><span>Frozen within cap</span><span>Over cap</span></div>
+<dl><div><dt>Jobs frozen</dt><dd id="frozen"></dd></div><div><dt>Jobs with a verified offer</dt><dd id="verified"></dd></div><div><dt>Extra charges across all jobs</dt><dd id="extra"></dd></div></dl>
+</div>
+</section>
+<p class="note">Each mark represents one simulated job with 40 proposals. The browser replays the billing rules from <a href="#experiment-10">experiment 10</a> and <a href="#experiment-11">experiment 11</a>.</p>
+<section id="results"><div class="section-head"><h2>Experiments <small>12</small></h2><div class="filters" role="group" aria-label="Filter experiments"></div></div>
 <div id="rows"></div></section>
 <footer>Robin Oppenstam · Vigil Verified <a href="report.html">Technical report ↗</a></footer>
 </main>
 <script src="data.js"></script><script src="dashboard.js"></script>
-</body></html>
+<script type="module" src="faults.js"></script></body></html>

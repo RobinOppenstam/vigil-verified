@@ -7,7 +7,7 @@
   },
   "scripts": {
     "demo": "node examples/replay.ts",
-    "test": "node --test benchmarks/reopen/reopen.test.ts benchmarks/breaker/breaker.test.ts benchmarks/provider/provider.test.ts benchmarks/agent/agent.test.ts benchmarks/recovery/recovery.test.mjs benchmarks/independent/independent.test.mjs benchmarks/spec/spec.test.mjs benchmarks/race/race.test.mjs benchmarks/engine/engine.test.mjs benchmarks/feedback/feedback.test.mjs examples/budget.test.ts benchmarks/policy/policy.test.mjs && node benchmarks/run.mjs --ts-only && node benchmarks/run.mjs --pilot --ts-only && npm run repair:ts",
+    "test": "node --test benchmarks/breaker/simulator.test.mjs benchmarks/reopen/reopen.test.ts benchmarks/breaker/breaker.test.ts benchmarks/provider/provider.test.ts benchmarks/agent/agent.test.ts benchmarks/recovery/recovery.test.mjs benchmarks/independent/independent.test.mjs benchmarks/spec/spec.test.mjs benchmarks/race/race.test.mjs benchmarks/engine/engine.test.mjs benchmarks/feedback/feedback.test.mjs examples/budget.test.ts benchmarks/policy/policy.test.mjs && node benchmarks/run.mjs --ts-only && node benchmarks/run.mjs --pilot --ts-only && npm run repair:ts",
     "benchmark": "node benchmarks/run.mjs",
     "benchmark:ts": "node benchmarks/run.mjs --ts-only",
     "pilot": "node benchmarks/run.mjs --pilot",
@@ -30,5 +30,5 @@
     "breaker": "bash benchmarks/agent/build.sh breaker && node benchmarks/breaker/run.ts",
     "reopen": "bash benchmarks/agent/build.sh reopen && node benchmarks/reopen/run.ts"
   },
-  "version": "0.2.0"
+  "version": "0.3.0"
 }

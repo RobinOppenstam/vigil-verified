@@ -527,3 +527,144 @@ footer {
     margin-bottom: 13px;
   }
 }
+.note a {
+  color: var(--lime);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#faults {
+  scroll-margin: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 7%;
+  border-block: 1px solid var(--edge);
+  padding: 38px 0;
+}
+#faults h2 {
+  margin: 10px 0;
+  font-size: clamp(31px, 3.4vw, 46px);
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+}
+.settings p {
+  color: #c2c4c8;
+  max-width: 460px;
+}
+#fault {
+  background: #191b1e;
+  border: 1px solid #44474a;
+  border-radius: 9px;
+  display: block;
+  color: white;
+  padding: 12px;
+  font: inherit;
+  width: 100%;
+  margin: 7px 0 17px;
+  cursor: pointer;
+}
+#frequency {
+  margin-bottom: 7px;
+  font-weight: 560;
+}
+#interval button:first-child {
+  flex: 0.6;
+}
+#reason {
+  margin-top: 16px;
+  color: var(--dim);
+  font-size: 14px;
+  min-height: 4.5em;
+}
+.outcome {
+  background: #131517;
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  padding: clamp(16px, 2.5vw, 32px);
+  font-variant-numeric: tabular-nums;
+}
+.count {
+  font-size: 18px;
+  color: #d8dbde;
+}
+.count b {
+  font-size: 48px;
+  line-height: 1.1;
+  letter-spacing: -2px;
+}
+#matrix {
+  display: grid;
+  grid-template-columns: repeat(25, 1fr);
+  gap: 3px;
+  margin: 18px 0 12px;
+}
+#matrix span,
+.key span:before {
+  background: var(--lime);
+  height: 5px;
+  border-radius: 1px;
+}
+#matrix .paused,
+.key span:nth-child(2):before {
+  background: #a9afbb;
+}
+#matrix .breach,
+.key span:last-child:before {
+  background: var(--hot);
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  color: #c1c4c9;
+  font-size: 12px;
+}
+.key span:before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+}
+.outcome dl {
+  margin: 16px 0 0;
+}
+.outcome dl div {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--edge);
+  padding: 7px 0;
+  color: #c7c9ce;
+  font-size: 15px;
+}
+.outcome dd {
+  color: white;
+  margin: 0;
+  font-weight: 650;
+}
+@media (max-width: 820px) {
+  #faults {
+    grid-template-columns: 100%;
+    gap: 14px;
+    padding: 25px 0;
+  }
+  #faults .controls,
+  .settings p {
+    max-width: none;
+  }
+  #reason {
+    min-height: 0;
+  }
+  .count {
+    font-size: 15px;
+  }
+  .count b {
+    font-size: 38px;
+  }
+  .outcome dl div {
+    font-size: 13px;
+  }
+  #matrix {
+    gap: 2px;
+  }
+}

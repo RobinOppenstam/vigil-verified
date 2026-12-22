@@ -39,7 +39,7 @@ studies.forEach(([title, group, metric, path, description, detail], i) => {
   const row = document.createElement('details');
   row.id = 'experiment-' + (i + 1);
   row.dataset.group = group;
-  row.innerHTML = `<summary><span class="num">0${i + 1}</span><span>${title}</span><span class="category">${group}</span><span class="metric">${metric}</span><span class="expand" aria-hidden="true">+</span></summary>
+  row.innerHTML = `<summary><span class="num">${String(i + 1).padStart(2, '0')}</span><span>${title}</span><span class="category">${group}</span><span class="metric">${metric}</span><span class="expand" aria-hidden="true">+</span></summary>
  <div class="detail"><p>${description}</p><p>${detail}</p><a href="report.html#${row.id}">Read report ↗</a><a href="${evidence + path}">View evidence ↗</a></div>`;
   el('rows').append(row);
 });

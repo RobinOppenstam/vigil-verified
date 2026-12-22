@@ -2,11 +2,11 @@
 
 [![Vigil Verified — Testing AI spending limits with formal proofs in Rattle](docs/assets/preview.png)](https://robinoppenstam.github.io/vigil-verified/)
 
-**[Try the simulator](https://robinoppenstam.github.io/vigil-verified/) · [Read the report](https://robinoppenstam.github.io/vigil-verified/report.html) · [Download the PDF](https://robinoppenstam.github.io/vigil-verified/vigil-verified-v0.2.pdf)**
+**[Try provider faults](https://robinoppenstam.github.io/vigil-verified/#faults) · [Try a timeout](https://robinoppenstam.github.io/vigil-verified/) · [Read the report](https://robinoppenstam.github.io/vigil-verified/report.html) · [Download the PDF](https://robinoppenstam.github.io/vigil-verified/vigil-verified-v0.3.pdf)**
 
 You have 10¢ left. An 8¢ API call times out. Is it safe to retry? If the provider bills both calls, you've spent 16¢.
 
-Vigil Verified is an open benchmark for AI spending controls. **v0.2.0** brings together eight experiments on coding agents, formal proofs, concurrency and crash recovery. The original agent pilot accompanies experiment 1. The Sema study is a separate follow-up. All charges are simulated.
+Vigil Verified is an open benchmark for AI spending controls. **v0.3.0** brings together twelve experiments on coding agents, formal proofs, concurrency and crash recovery. The original agent pilot accompanies experiment 1. The Sema study is a separate follow-up. All charges are simulated.
 
 Run `npm test` with Node 24 for offline checks. With Python 3 on Linux, try `npm run race:sqlite` or `npm run recovery:sqlite` without compiling Rattle. The [toolchain guide](docs/rattle-setup.md) covers checked builds.
 
@@ -24,7 +24,7 @@ In [experiment 10](benchmarks/provider/README.md) the first job recorded 99¢ lo
 
 ## Can a shopping agent stay under $1?
 
-[Experiment 9](benchmarks/agent/README.md) adds 100,000 simulated proposals per implementation after v0.2.0. With four calls in flight, retries and process crashes, receipt-only accounting exceeded the limit in 2,500 of 2,500 jobs. Transactional TypeScript and the same runtime using Rattle each stayed within budget in every job.
+[Experiment 9](benchmarks/agent/README.md) adds 100,000 simulated proposals per implementation. With four calls in flight, retries and process crashes, receipt-only accounting exceeded the limit in 2,500 of 2,500 jobs. Transactional TypeScript and the same runtime using Rattle each stayed within budget in every job.
 
 ## What if the worker dies after billing?
 

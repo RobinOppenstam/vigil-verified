@@ -1,37 +1,41 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vigil Verified · Technical report v0.2</title>
-<meta property="og:title" content="Can an AI agent prove the wrong rule?">
+<title>Vigil Verified · Technical report v0.3</title>
+<meta property="og:title" content="Can an agent stay under $1?">
 <meta property="og:image" content="https://robinoppenstam.github.io/vigil-verified/assets/preview.png">
-<meta name="description" content="Eight experiments in AI spending controls, from a one-character bug to duplicate bills after a crash.">
+<meta name="description" content="Twelve experiments in AI spending controls, from a one-character bug to duplicate bills after a crash.">
 <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css">
 <style>
 .article{max-width:790px;margin:50px auto 80px}.article h1{font-size:clamp(40px,6vw,68px);margin:22px 0}.article p{color:#c8cacf;margin:12px 0 18px;font-size:18px;line-height:1.6}.article .lead{font-size:22px;color:inherit}.article h2{margin-top:42px}.article h3{font-size:23px;letter-spacing:-.7px;margin:12px 0}.article article,.method{border-top:1px solid var(--edge);margin-top:36px;padding-top:30px;scroll-margin:24px}.article code{font-size:14px}.refs{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}.article .eyebrow{color:var(--lime)}.pagehead{display:none}.article .stat{font-size:32px;color:var(--lime);font-weight:650;letter-spacing:-1px;display:block}.finding{margin-top:26px}.article .finding p{margin:2px 0}
 @page{size:A4;margin:17mm 18mm 16mm}
 @media print{body{background:white;color:#141519;color-scheme:light}nav,footer,.no-print{display:none}main.article{width:100%;max-width:none;margin:0}.page{break-before:page}.page:first-child{break-before:auto}.article p{font-size:11pt;line-height:1.45;margin:6pt 0;color:#303336}.article h1{font-size:39pt}.article .lead{font-size:15pt}.article .eyebrow,.article a,.article .stat{color:#475715}.article h3{font-size:16pt;margin:4pt 0}.article article,.method{margin-top:16pt;padding-top:13pt;break-inside:avoid;border-color:#cdd2c8}.article .stat{font-size:23pt}.article h2{font-size:22pt;margin:18pt 0 6pt}.pagehead{display:flex;justify-content:space-between;font:10pt monospace;color:#565e60;border-bottom:2pt solid #a6c408;padding-bottom:8pt;margin-bottom:18pt}.article code,.refs{font-size:9pt}.article a{text-decoration:underline}.article .eyebrow{font-size:8pt}.finding{margin-top:17pt}}
 </style></head><body>
-<header><nav><a class="brand" href="./"><img src="assets/mark.svg" alt="" width="30">Vigil Verified</a><span class="version">v0.2</span><a href="./">Explorer</a><a href="vigil-verified-v0.2.pdf" download>PDF ↓</a></nav></header>
+<header><nav><a class="brand" href="./"><img src="assets/mark.svg" alt="" width="30">Vigil Verified</a><span class="version">v0.3</span><a href="./">Explorer</a><a href="vigil-verified-v0.3.pdf" download>PDF ↓</a></nav></header>
 <main class="article"><section class="page" id="intro">
 <div class="eyebrow">Technical report · 22 December 2026</div>
-<h1>Can an AI agent prove the wrong rule?</h1>
-<p class="lead">Yes. When a ticket left room for interpretation, Rattle verified three implementations that contradicted the existing billing rules. All three passed under the contracts their authors chose.</p>
-<p>Vigil Verified started with a 10¢ budget. An 8¢ call times out. Should a retry go through? The answer depends on whether the provider can still charge for the first call. Eight experiments follow this question from a local decision to concurrent reservations and recovery after a crash.</p>
+<h1>Can an agent stay under $1?</h1>
+<p class="lead">The ledger said 99¢. The simulated provider billed $1.11. The local budget check passed, but the provider charged twice for retries.</p>
+<p>Vigil Verified started with a 10¢ budget. An 8¢ call times out. Should a retry go through? The answer depends on whether the provider can still charge for the first call. Twelve experiments follow this question from a local decision to reconciling a provider bill after a crash.</p>
 <div class="finding"><span class="stat">79 of 320 decisions</span><p>With abbreviated tickets, three functions disagreed with the reference rules on 79 inputs. Explicit tickets reduced the count to zero on the same grid.</p></div>
 <div class="finding"><span class="stat">4 of 6 schedules</span><p>When two agents checked the same balance before writing, they could reserve 16¢ against a 10¢ limit. A conditional update kept the cap.</p></div>
-<div class="finding"><span class="stat">8¢ locally, 24¢ externally</span><p>After two crashes, a simulated provider that ignored the request key charged three times. The local ledger recorded one charge.</p></div>
-<div class="method"><strong>Robin Oppenstam · Vigil Verified v0.2.0</strong><p><a href="https://robinoppenstam.github.io/vigil-verified/">Interactive benchmark</a> · <a href="https://github.com/RobinOppenstam/vigil-verified/tree/v0.2.0">Versioned source and evidence</a></p></div>
+<div class="finding"><span class="stat">540 of 625 jobs</span><p>Checking every 20 proposals caught duplicate billing too late for 540 jobs. Checking every four kept every job within budget on this schedule.</p></div>
+<div class="method"><strong>Robin Oppenstam · Vigil Verified v0.3.0</strong><p><a href="https://robinoppenstam.github.io/vigil-verified/">Interactive benchmark</a> · <a href="https://github.com/RobinOppenstam/vigil-verified/tree/v0.3.0">Versioned source and evidence</a></p></div>
 </section>
 <section class="page" id="first"><h2>How much can a test catch?</h2></section>
 <section class="page" id="second"><h2>Where the guarantees end</h2></section>
 <section class="page" id="third"><h2>Who checks the decision?</h2></section>
+<section class="page" id="fourth"><h2>Can the provider break the cap?</h2></section>
+<section class="page" id="fifth"><h2>When is it safe to resume?</h2></section>
 </main>
 <script src="data.js"></script>
 <script>
 const pages=document.querySelectorAll('.page');
-pages.forEach((page,i)=>page.insertAdjacentHTML('afterbegin','<div class="pagehead"><span>Vigil Verified / 0.2.0</span><span>Research notes · 0'+(i+1)+'</span></div>'));
+pages.forEach((page,i)=>page.insertAdjacentHTML('afterbegin','<div class="pagehead"><span>Vigil Verified / 0.3.0</span><span>Research notes · 0'+(i+1)+'</span></div>'));
 studies.forEach(([name,group,metric,path,finding,method,command],i)=>{
- const page=pages[1+Math.floor(i/3)];
- page.insertAdjacentHTML('beforeend',`<article id="experiment-${i+1}"><div class="eyebrow">0${i+1} / ${group}</div><h3>${name}</h3><p>${finding}</p><p>${method}</p><div class="refs"><code>${command}</code><a href="${evidence+path}">Source and evidence ↗</a></div></article>`);
+ const page=pages[i<8 ? 1+Math.floor(i/3) : 4+Math.floor((i-8)/2)];
+ page.insertAdjacentHTML('beforeend',`<article id="experiment-${i+1}"><div class="eyebrow">${String(i+1).padStart(2,'0')} / ${group}</div><h3>${name}</h3><p>${finding}</p><p>${method}</p><div class="refs"><code>${command}</code><a href="${evidence+path}">Source and evidence ↗</a></div></article>`);
 });
-document.getElementById('third').insertAdjacentHTML('beforeend',`<section class="method"><h3>Reading the evidence</h3><p>These are small, deliberately selected billing tasks. Repeated decisions from one function are correlated. The agent comparisons use one generation per condition and do not establish a model ranking. All billing examples are synthetic.</p><p>Runtime traces use unproved builds. Separate checked builds use Rattle at revision 3237c149. Each proof covers its declared contract and assumptions. No proof here covers a live provider, the compiler or the entire database stack.</p><p>Start with Node 24 and <code>npm test</code> in the release checkout. The full runs require additional tools. <a href="${repo}/blob/v0.2.0/docs/rattle-setup.md">Toolchain setup</a> · <a href="${evidence}pilot">Agent pilot</a> · <a href="${repo}/blob/v0.2.0/docs/v0.1.md">Compiler build log</a></p></section>`);
+document.getElementById('third').insertAdjacentHTML('beforeend',`<section class="method"><h3>Reading the evidence</h3><p>These are small, deliberately selected billing tasks. Repeated decisions from one function are correlated. The early code generation comparisons use small samples and do not establish a model ranking. All billing examples are synthetic.</p><p>Runtime traces use unproved builds. Separate checked builds use Rattle at revision 3237c149. Each proof covers its declared contract and assumptions. No proof here covers a live provider, the compiler or the entire database stack.</p><p>Start with Node 24 and <code>npm test</code> in the release checkout. The full runs require additional tools. <a href="${repo}/blob/v0.3.0/docs/rattle-setup.md">Toolchain setup</a> · <a href="${evidence}pilot">Agent pilot</a> · <a href="${repo}/blob/v0.3.0/docs/v0.1.md">Compiler build log</a></p></section>`);
+document.getElementById('fourth').insertAdjacentHTML('beforeend','<section class="method"><h3>What changed between runs?</h3><p>The shopping agent is scripted. It keeps proposing calls after spending its budget. Experiment 9 uses a provider that honors retry keys and kills workers after billing. Experiments 10 and 11 remove the crashes to isolate provider faults. The first timeout falls within the first 13 proposals. An error near the cap could exceed it even with frequent checks.</p><p><a href="https://robinoppenstam.github.io/vigil-verified/#faults">Try the provider simulator ↗</a></p></section>');
+document.getElementById('fifth').insertAdjacentHTML('beforeend','<section class="method"><h3>What does the proof assume?</h3><p>A final statement must describe the current freeze. Its rows must agree with each reservation. A fresh charge invalidates an earlier report in this model. A real provider could send a late charge after reopening.</p><p>Across 199 successful local polls, median recovery took 2.78 ms and the 95th percentile took 3.62 ms. This excludes the wait for evidence. One separate worker restart and recovery took 101.43 ms.</p></section>');
 </script></body></html>
