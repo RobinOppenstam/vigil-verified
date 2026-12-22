@@ -1,0 +1,13 @@
+
+use std::io::{Read, Write};
+
+fn main() {
+    let mut input = std::io::stdin();
+    let mut output = std::io::stdout();
+    let mut request = [0u8; 3];
+    while input.read_exact(&mut request).is_ok() {
+        let ok = can_reserve(100, request[0] as u64, request[1] as u64, request[2] as u64);
+        output.write_all(&[if ok { 1u8 } else { 0u8 }]).unwrap();
+        output.flush().unwrap();
+    }
+}

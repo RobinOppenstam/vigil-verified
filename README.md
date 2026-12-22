@@ -10,6 +10,10 @@ Vigil Verified is an open benchmark for AI spending controls. **v0.2.0** brings 
 
 Run `npm test` with Node 24 for offline checks. With Python 3 on Linux, try `npm run race:sqlite` or `npm run recovery:sqlite` without compiling Rattle. The [toolchain guide](docs/rattle-setup.md) covers checked builds.
 
+## Can a shopping agent stay under $1?
+
+[Experiment 9](benchmarks/agent/README.md) adds 100,000 simulated proposals per implementation after v0.2.0. With four calls in flight, retries and process crashes, receipt-only accounting exceeded the limit in 2,500 of 2,500 jobs. Transactional TypeScript and the same runtime using Rattle each stayed within budget in every job.
+
 ## What if the worker dies after billing?
 
 After two crashes the local ledger showed 8¢ spent. The simulated provider billed 8¢ when it honored the saved request key and 24¢ when it ignored it. [Inspect the seven crash points](benchmarks/recovery/README.md) or run `npm run recovery:sqlite` with Python 3 on Linux.
